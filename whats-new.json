@@ -2,6 +2,12 @@
   "items": [
     {
       "app": "Gemba-A3",
+      "version": "v2.8",
+      "date": "2026-12-07",
+      "summary": "Printed A3 now shows imported Gemba-SPC evidence in full: summary statistics, the XmR chart and your annotation."
+    },
+    {
+      "app": "Gemba-A3",
       "version": "v2.7",
       "date": "2026-12-07",
       "summary": "Gemba-SPC charts now import into A3 evidence with the full chart, centre line, limits and signals. Fixes the AI coaching export, which failed whenever a section held imported evidence."
