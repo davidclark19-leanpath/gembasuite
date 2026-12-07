@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   ╔══════════════════════════════════════════════════════════════════╗
-  ║  Gemba A3 — Structured Problem Solving Tool  v2.6             ║
+  ║  Gemba A3 — Structured Problem Solving Tool  v2.7             ║
   ║  Part of the Gemba Suite (gembasuite.org)                      ║
   ║                                                                ║
   ║  Created by David Clark                                        ║
@@ -38,7 +38,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Gemba A3 v2.6 — Structured Problem Solving</title>
+<title>Gemba A3 v2.7 — Structured Problem Solving</title>
 
 <!-- PWA Meta Tags -->
 <link rel="manifest" href="/a3/manifest.json">
@@ -1686,7 +1686,7 @@ textarea { resize: vertical; min-height: 80px; }
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
     Gemba A3
     <span class="jp">問題解決</span>
-    <span style="font-size:10px;opacity:0.4;font-weight:400;margin-left:8px">v2.6</span>
+    <span style="font-size:10px;opacity:0.4;font-weight:400;margin-left:8px">v2.7</span>
     <span style="font-size:10px;opacity:0.35;font-weight:400;margin-left:8px">— David Clark</span>
     <span class="about-link" onclick="showAboutModal()">About & Licence</span>
   </h1>
@@ -2750,7 +2750,7 @@ textarea { resize: vertical; min-height: 80px; }
 <!-- ═══════════ ABOUT & LICENCE MODAL ═══════════ -->
 <div class="modal-overlay" id="aboutModal">
   <div class="modal licence-modal">
-    <h2>Gemba A3 v2.6</h2>
+    <h2>Gemba A3 v2.7</h2>
     <span class="licence-badge">CC BY-NC-SA 4.0</span>
 
     <p>Structured A3 problem solving for healthcare teams.</p>
@@ -6014,7 +6014,7 @@ function processImportFile(raw, requestedSection) {
     _importParsedData = buildRCAImportData(raw);
   } else if (sourceApp === 'spc') {
     _importSourceType = 'spc';
-    _importParsedData = buildGenericImportData(payload, 'spc', 'Statistical Process Control');
+    _importParsedData = buildSPCImportData(raw);
   } else {
     showInfoModal('⚠️ Unrecognised App', 'Unrecognised source app: ' + sourceApp + '\n\nExpected vsm, rca, or spc.');
     return;
@@ -6165,6 +6165,125 @@ function buildGenericImportData(payload, sourceApp, label) {
     sourceVersion: '1.0',
     fullPayload: payload
   };
+}
+
+function buildSPCImportData(envelope) {
+  const payload = envelope.payload || {};
+  const ctx = envelope.context || {};
+  const meta = payload.metadata || {};
+  const st = payload.statistics || {};
+  const signals = Array.isArray(payload.signals) ? payload.signals : [];
+  const cap = payload.capability || {};
+  const spec = payload.specification || {};
+  const svg = typeof payload.chartSVG === 'string' ? payload.chartSVG : '';
+  // Only accept something that is actually an SVG document
+  const hasSvg = /^\s*<svg[\s>]/i.test(svg);
+
+  const num = (v) => (typeof v === 'number' && isFinite(v)) ? v : null;
+  // Signal summary: points flagged per rule, and the dates flagged
+  const ruleCounts = {};
+  signals.forEach(s => (s.rules || []).forEach(r => { ruleCounts[r] = (ruleCounts[r] || 0) + 1; }));
+  const RULE_LABELS = {
+    rule1: 'Point outside limits',
+    rule2: 'Run of 8 on one side of centre line',
+    rule3: '2 of 3 beyond 2 sigma'
+  };
+  const ruleLines = Object.keys(ruleCounts).sort().map(r =>
+    (RULE_LABELS[r] || r) + ': ' + ruleCounts[r] + ' point' + (ruleCounts[r] === 1 ? '' : 's'));
+
+  const summary = {
+    projectName: ctx.projectName || 'SPC chart',
+    metricDescription: ctx.metricDescription || meta.metricDescription || '',
+    unit: meta.unit || '',
+    workArea: meta.workArea || '',
+    author: meta.author || '',
+    exportType: ctx.exportType || '',
+    exportedAt: envelope.exportedAt || '',
+    dateRange: payload.dateRange || '',
+    dataPointCount: num(payload.dataPointCount),
+    xBar: num(st.xBar),
+    mRBar: num(st.mRBar),
+    uclX: num(st.uclX),
+    lclX: num(st.lclX),
+    uclMR: num(st.uclMR),
+    signalCount: signals.length,
+    signalFirst: signals.length ? String(signals[0].label || '') : '',
+    signalLast: signals.length ? String(signals[signals.length - 1].label || '') : '',
+    ruleLines: ruleLines,
+    specEnabled: !!spec.enabled,
+    capabilityVerdict: cap.applicable ? (cap.verdict || '') : '',
+    hasSvg: hasSvg,
+    svgData: hasSvg ? svg : ''
+  };
+
+  const previewHtml = `
+    <div style="font-size:13px;line-height:1.7;">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+        <span class="import-source">Gemba-SPC</span>
+        <span style="font-size:12px;color:var(--ink-tertiary);">XmR process behaviour chart</span>
+      </div>
+      ${renderSPCSummaryHtml(summary)}
+    </div>`;
+
+  return {
+    previewHtml,
+    summary,
+    contentType: hasSvg ? 'chart' : 'text',
+    sourceApp: 'spc',
+    sourceVersion: envelope.appVersion || '',
+    fullPayload: payload
+  };
+}
+
+function renderSPCSummaryHtml(summary) {
+  const fmt = (v) => {
+    if (typeof v !== 'number' || !isFinite(v)) return '—';
+    const a = Math.abs(v);
+    return a >= 1000 ? v.toFixed(0) : a >= 1 ? v.toFixed(2) : v.toFixed(3);
+  };
+  const unit = summary.unit ? ' ' + escHtml(summary.unit) : '';
+  const chart = summary.hasSvg && summary.svgData
+    ? '<div style="margin-top:8px;"><img src="data:image/svg+xml;charset=utf-8,' + encodeURIComponent(summary.svgData)
+      + '" style="width:100%;height:auto;border:1px solid var(--grid);border-radius:4px;background:#ffffff;" alt="XmR process behaviour chart"></div>'
+    : '<div style="margin-top:6px;color:var(--ink-tertiary);">No chart image in this export.</div>';
+  const signalsHtml = summary.signalCount > 0
+    ? '<br><span class="metric">' + summary.signalCount + '</span> point' + (summary.signalCount === 1 ? '' : 's') + ' flagged'
+      + (summary.signalFirst ? ' (' + escHtml(summary.signalFirst) + (summary.signalLast && summary.signalLast !== summary.signalFirst ? ' to ' + escHtml(summary.signalLast) : '') + ')' : '')
+      + (summary.ruleLines && summary.ruleLines.length ? '<br>' + summary.ruleLines.map(l => '• ' + escHtml(l)).join('<br>') : '')
+    : '<br>No signals: routine variation only';
+  return '<div class="import-summary">'
+    + '<strong>' + escHtml(summary.projectName || 'SPC chart') + '</strong>'
+    + (summary.metricDescription ? '<br><em>' + escHtml(summary.metricDescription) + '</em>' : '')
+    + (summary.dateRange ? '<br>' + escHtml(summary.dateRange) : '')
+    + (typeof summary.dataPointCount === 'number' ? ' &middot; <span class="metric">' + summary.dataPointCount + '</span> points' : '')
+    + '<br>Centre line X&#772; <span class="metric">' + fmt(summary.xBar) + unit + '</span>'
+    + ' &middot; Limits <span class="metric">' + fmt(summary.lclX) + '</span> to <span class="metric">' + fmt(summary.uclX) + '</span>'
+    + ' &middot; mR&#772; <span class="metric">' + fmt(summary.mRBar) + '</span>'
+    + signalsHtml
+    + (summary.capabilityVerdict ? '<br>Capability: ' + escHtml(summary.capabilityVerdict) : '')
+    + chart
+    + '</div>';
+}
+
+function describeImportForCoaching(imp) {
+  const s = imp.summary || {};
+  if (imp.sourceApp === 'spc' && s.svgData !== undefined) {
+    const f = (v) => (typeof v === 'number' && isFinite(v)) ? v.toFixed(2) : '?';
+    return (s.projectName || 'SPC chart')
+      + (s.metricDescription ? ' (' + s.metricDescription + ')' : '')
+      + '; ' + (s.dateRange || '') + ', ' + (s.dataPointCount || '?') + ' points'
+      + '; X-bar ' + f(s.xBar) + ', natural process limits ' + f(s.lclX) + ' to ' + f(s.uclX)
+      + ', mR-bar ' + f(s.mRBar)
+      + '; ' + (s.signalCount ? s.signalCount + ' points flagged: ' + (s.ruleLines || []).join('; ') : 'no signals')
+      + (imp.annotation ? '. Annotation: ' + imp.annotation : '');
+  }
+  if (imp.sourceApp === 'vsm') {
+    return (s.projectName || 'VSM') + ' (' + (s.stateType || '') + '), ' + (s.totalSteps || 0)
+      + ' steps, efficiency ' + (s.efficiency || 0) + '%'
+      + (imp.annotation ? '. Annotation: ' + imp.annotation : '');
+  }
+  return (s.projectName || imp.sourceProjectName || 'data imported')
+    + (imp.annotation ? '. Annotation: ' + imp.annotation : '');
 }
 
 function buildRCAImportData(envelope) {
@@ -6459,6 +6578,8 @@ function renderImports(sectionKey) {
         + (rcList ? '<br>' + rcList : '')
         + svgPanel
         + '</div>';
+    } else if (imp.sourceApp === 'spc' && summary.svgData !== undefined) {
+      summaryHtml = renderSPCSummaryHtml(summary);
     } else {
       summaryHtml = `<div class="import-summary">${escHtml(summary.projectName || 'Imported data')}</div>`;
     }
@@ -6743,7 +6864,7 @@ function buildAppendixDocx(includePhotos) {
     meta_p(`Parent A3 ID: ${clean(meta.parentA3Id)}`);
   }
   blank();
-  p('This document is the full evidence record for the above A3. The single-page printed A3 necessarily truncates content; this record contains everything captured in the tool including revision history, memos, nemawashi log, and standardisation checklist. Generated by Gemba-A3 v2.6 — gembasuite.org. CC BY-NC-SA 4.0.');
+  p('This document is the full evidence record for the above A3. The single-page printed A3 necessarily truncates content; this record contains everything captured in the tool including revision history, memos, nemawashi log, and standardisation checklist. Generated by Gemba-A3 v2.7 — gembasuite.org. CC BY-NC-SA 4.0.');
   blank();
 
   // ── SECTIONS ──
@@ -6919,7 +7040,7 @@ function buildAppendixDocx(includePhotos) {
 
   // ── FOOTER ──
   h1('Document Information');
-  meta_p(`Generated by: Gemba-A3 v2.6 — gembasuite.org`);
+  meta_p(`Generated by: Gemba-A3 v2.7 — gembasuite.org`);
   meta_p(`Licence: CC BY-NC-SA 4.0`);
   meta_p(`Export date: ${exportDate}`);
   if (!includePhotos) {
@@ -8858,7 +8979,7 @@ function _serialiseSection(key) {
   const imports = sec.imports || [];
   if (imports.length > 0) {
     imports.forEach(imp => {
-      out += `[Imported from ${imp.source || 'Gemba app'}: ${(imp.summary || '').trim() || 'data imported'}]\n`;
+      out += `[Imported from Gemba-${(imp.sourceApp || 'app').toUpperCase()}: ${describeImportForCoaching(imp)}]\n`;
     });
   }
 
