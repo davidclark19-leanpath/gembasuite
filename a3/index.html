@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <!--
+  v2.8 fix (no version bump, bug fixes only): print preview no longer clips page 1 (section 5 was hidden below a scroll box);
+  Systems Lens notes now print inside their own section instead of a combined box at the end of page 2;
+  printed Pareto panels now show their caption and category names up to 24 characters (were cut at 8).
   ╔══════════════════════════════════════════════════════════════════╗
   ║  Gemba A3 — Structured Problem Solving Tool  v2.8             ║
   ║  Part of the Gemba Suite (gembasuite.org)                      ║
@@ -2976,14 +2979,14 @@ textarea { resize: vertical; min-height: 80px; }
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;">
       <div>
         <div style="font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;">Page 1 — Plan (Sections 1–5)</div>
-        <div class="print-preview-frame" id="printPreviewFrameLeft" style="overflow-y:auto;max-height:70vh;"></div>
+        <div class="print-preview-frame" id="printPreviewFrameLeft"></div>
       </div>
       <div>
         <div style="font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;">Page 2 — Do / Check / Act (Sections 6–9)</div>
-        <div class="print-preview-frame" id="printPreviewFrameRight" style="overflow-y:auto;max-height:70vh;"></div>
+        <div class="print-preview-frame" id="printPreviewFrameRight"></div>
       </div>
     </div>
-    <div class="print-preview-actions">
+    <div class="print-preview-actions" style="position:sticky;bottom:-16px;background:var(--surface, #ffffff);padding:10px 0;">
       <button class="btn btn-outline" onclick="closePrintPreview()">Cancel</button>
       <button class="btn btn-primary" onclick="printFromPreview('a3')">Print A3 (Landscape)</button>
       <button class="btn btn-primary" onclick="printFromPreview('a4')">Print 2×A4 (Portrait)</button>
@@ -7361,7 +7364,7 @@ function buildPrintContainer(format) {
       const maxF = pd[0].frequency;
       // SVG rects — <div> backgrounds suppressed by Chrome PDF renderer;
       // SVG fill is a vector draw command and always renders in PDF.
-      const ROW_H = 9, LABEL_W = 56, BAR_MAX = 62, GAP = 3, VAL_W = 28;
+      const ROW_H = 9, LABEL_W = 84, BAR_MAX = 62, GAP = 3, VAL_W = 28;
       const svgW = LABEL_W + GAP + BAR_MAX + GAP + VAL_W;
       const svgH = pd.length * ROW_H;
       let cumRun = 0;
@@ -7371,13 +7374,14 @@ function buildPrintContainer(format) {
         const cumPct = ((cumRun / total) * 100).toFixed(0);
         const bw = Math.round((p.frequency / maxF) * BAR_MAX);
         const y = i * ROW_H;
-        const label = p.category.length > 9 ? p.category.substring(0,8)+'\u2026' : p.category;
+        const label = p.category.length > 24 ? p.category.substring(0,23)+'\u2026' : p.category;
         return `<text x="${LABEL_W}" y="${y+7}" text-anchor="end" font-family="sans-serif" font-size="5.5" fill="#333">${esc(label)}</text>` +
           `<rect x="${LABEL_W+GAP}" y="${y+1}" width="${bw}" height="6" fill="${isV?'#ba1a1a':'#006172'}" rx="1"/>` +
           `<text x="${LABEL_W+GAP+BAR_MAX+GAP}" y="${y+7}" font-family="sans-serif" font-size="5" fill="#767676">${p.frequency} (${cumPct}%)</text>`;
       }).join('');
       return `<svg xmlns="http://www.w3.org/2000/svg" width="${svgW}" height="${svgH}" style="display:block;overflow:visible;">${rowsSvg}</svg>` +
-        `<div style="font-size:6px;color:#ba1a1a;margin-top:2px;">Vital few: ${vital.join(', ')}</div>`;
+        `<div style="font-size:6px;color:#ba1a1a;margin-top:2px;">Vital few: ${esc(vital.join(', '))}</div>` +
+        (panel.caption ? `<div style="font-size:6px;color:var(--ink-tertiary);">${esc(panel.caption)}</div>` : '');
     } else if (panel.type === 'sipoc') {
       // Edit stacked, print tabular. Reuses the standard .a3p-tbl coloured-header
       // pattern. Columns are S-I-P-O-C; rows aligned by index where present.
@@ -7543,58 +7547,38 @@ function buildPrintContainer(format) {
     <span>Printed: ${new Date().toLocaleDateString('en-GB')}</span>
   </div>`;
 
+  // ── Systems Lens print notes (v2.8 fix) ─────────────────────────
+  // Each section's EBC perspectives print inside that section's own box,
+  // not gathered at the end of page 2.
+  const slFor = (secKey) => {
+    if (!a3Data.systemsLensEnabled) return '';
+    const slSec = (a3Data.systemsLens || {})[secKey] || {};
+    const perspLabels = { people: 'People', systems: 'Systems', design: 'Design', risk: 'Risk' };
+    const filled = ['people','systems','design','risk'].filter(k => (slSec[k] || '').trim().length > 0);
+    if (!filled.length) return '';
+    return '<div style="margin-top:3px;padding-top:2px;border-top:0.5px dashed #006172;font-size:7px;line-height:1.3;">'
+      + '<span style="font-weight:700;color:#006172;">Systems Lens \u2014 </span>'
+      + filled.map(k => `<strong style="color:#006172;">${perspLabels[k]}:</strong> ${esc(slSec[k].trim())}`).join(' &middot; ')
+      + '</div>';
+  };
+
   const page1 = `<div class="a3-page">
     ${headerHtml}
     <div class="a3p-col-hdr">Plan</div>
-    ${sec('1','PROBLEM STATEMENT', s1Html, s.problemStatement, false)}
-    ${sec('2','CURRENT STATE', s2Html, s.currentState, true)}
-    ${sec('3','GOAL / TARGET', s3Html, s.goal, false)}
+    ${sec('1','PROBLEM STATEMENT', s1Html + slFor('problemStatement'), s.problemStatement, false)}
+    ${sec('2','CURRENT STATE', s2Html + slFor('currentState'), s.currentState, true)}
+    ${sec('3','GOAL / TARGET', s3Html + slFor('goal'), s.goal, false)}
     ${sec('4','WASTE IDENTIFIED', s4Html, s.wasteIdentified, false)}
-    ${sec('5', sec5Label.replace('&amp;','&'), s5Html, s.rootCauseAnalysis, false)}
+    ${sec('5', sec5Label.replace('&amp;','&'), s5Html + slFor('rootCauseAnalysis'), s.rootCauseAnalysis, false)}
     ${footerHtml}
   </div>`;
 
-  // ── Systems Lens print block ─────────────────────────────────────
-  // Include a compact SL section on page 2 when enabled and notes exist
-  let slPrintHtml = '';
-  if (a3Data.systemsLensEnabled) {
-    const slData = a3Data.systemsLens || {};
-    const perspLabels = { people: 'People', systems: 'Systems', design: 'Design', risk: 'Risk' };
-    const slSectionLabels = {
-      problemStatement: '1. Problem Statement',
-      currentState: '2. Current State',
-      goal: '3. Goal / Target',
-      rootCauseAnalysis: '5. Root Cause Analysis',
-      futureState: '6. Future State / Countermeasures',
-      nextSteps: '9. Next Steps'
-    };
-    let slRows = '';
-    const slKeys = ['problemStatement','currentState','goal','rootCauseAnalysis','futureState','nextSteps'];
-    slKeys.forEach(secKey => {
-      const sec = slData[secKey] || {};
-      const filledPersp = ['people','systems','design','risk'].filter(p => (sec[p]||'').trim().length > 0);
-      if (filledPersp.length === 0) return;
-      slRows += `<div style="margin-bottom:4px;"><div style="font-size:7px;font-weight:700;color:#1a1a2e;border-bottom:0.5px solid #d0d4d3;padding-bottom:1px;margin-bottom:2px;">${slSectionLabels[secKey]}</div>`;
-      filledPersp.forEach(p => {
-        slRows += `<div style="font-size:7px;margin-bottom:1px;"><strong style="color:#006172;">${perspLabels[p]}:</strong> ${esc(sec[p].trim())}</div>`;
-      });
-      slRows += '</div>';
-    });
-    if (slRows) {
-      slPrintHtml = `<div class="a3p-sec" style="border-color:#006172;">
-        <div class="a3p-sec-title" style="color:#006172;border-color:#006172;">🔍 Systems Lens — EBC Perspectives</div>
-        <div class="a3p-sec-body">${slRows}</div>
-      </div>`;
-    }
-  }
-
   const page2 = `<div class="a3-page">
     <div class="a3p-col-hdr">Do / Check / Act</div>
-    ${sec('6','FUTURE STATE / COUNTERMEASURES', s6Html, s.futureState, true)}
+    ${sec('6','FUTURE STATE / COUNTERMEASURES', s6Html + slFor('futureState'), s.futureState, true)}
     ${sec('7','ACTION PLAN', s7Html, s.actionPlan, false)}
     ${sec('8','RESULTS &amp; MEASURES', s8Html, s.resultsMeasures, false)}
-    ${sec('9','NEXT STEPS', s9Html, s.nextSteps, false)}
-    ${slPrintHtml}
+    ${sec('9','NEXT STEPS', s9Html + slFor('nextSteps'), s.nextSteps, false)}
     ${footerHtml}
   </div>`;
 
