@@ -555,7 +555,7 @@ body {
   flex-shrink: 0;
 }
 
-/* PDCA stage indicator */
+/* PDSA stage indicator */
 .pdca-stage-row {
   display: flex;
   gap: 2px;
@@ -1239,7 +1239,7 @@ function escHtml(str) {
   return div.innerHTML;
 }
 
-/** Derive the active PDCA stage from section statuses */
+/** Derive the active PDSA stage from section statuses */
 function derivePDCAStage(a3Data) {
   if (!a3Data || !a3Data.sections) return 'plan';
 
@@ -1526,7 +1526,7 @@ function renderA3Card(file) {
     metaItems += `<span class="meta-item">${escHtml(meta.organisation)}</span>`;
   }
   if (meta.pdcaCycle && meta.pdcaCycle > 1) {
-    metaItems += `<span class="meta-item"><span class="meta-label">PDCA Cycle:</span> ${meta.pdcaCycle}</span>`;
+    metaItems += `<span class="meta-item"><span class="meta-label">PDSA Cycle:</span> ${meta.pdcaCycle}</span>`;
   }
 
   // Export freshness
@@ -1547,11 +1547,11 @@ function renderA3Card(file) {
     }
   }
 
-  // PDCA stage indicator (for A3s, not 4Cs)
+  // PDSA stage indicator (for A3s, not 4Cs)
   let pdcaRow = '';
   if (!is4C) {
     const stages = ['plan', 'do', 'check', 'act'];
-    const stageLabels = { plan: 'Plan', do: 'Do', check: 'Check', act: 'Act' };
+    const stageLabels = { plan: 'Plan', do: 'Do', check: 'Study', act: 'Act' };
     const currentIdx = stages.indexOf(pdca);
 
     pdcaRow = '<div class="pdca-stage-row">';
