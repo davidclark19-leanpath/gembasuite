@@ -2,6 +2,12 @@
   "items": [
     {
       "app": "Gemba-A3",
+      "version": "v2.9",
+      "date": "2026-12-08",
+      "summary": "AI Lean Sensei coach rebuilt for Microsoft Copilot Chat: one question at a time, uses only your A3, safety rules always included, staff names left out, and a character count with advice for long A3s."
+    },
+    {
+      "app": "Gemba-A3",
       "version": "v2.8",
       "date": "2026-12-08",
       "summary": "Gemba-A3, the A3 guide, quickstart and Lean Glossary now use PDSA (Plan, Do, Study, Act) throughout, following Deming. Saved A3s and exported files are unaffected."

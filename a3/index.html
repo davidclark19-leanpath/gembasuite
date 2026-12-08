@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <!--
+  v2.9: AI Lean Sensei rewritten for Microsoft Copilot Chat (Goal, Context, Source,
+  Expectations); Claude and Gemini options removed; guardrails now always included;
+  staff names no longer sent; character count with attach-as-file advice.
   v2.8 copy change (no version bump): PDCA / Plan-Do-Check-Act terminology replaced with
   PDSA / Plan-Do-Study-Act throughout the interface, print and AI coaching export. Data
   field names (pdcaCycle, pdcaPhase, 'check') unchanged for backward compatibility.
@@ -7,7 +10,7 @@
   Systems Lens notes now print inside their own section instead of a combined box at the end of page 2;
   printed Pareto panels now show their caption and category names up to 24 characters (were cut at 8).
   ╔══════════════════════════════════════════════════════════════════╗
-  ║  Gemba A3 — Structured Problem Solving Tool  v2.8             ║
+  ║  Gemba A3 — Structured Problem Solving Tool  v2.9             ║
   ║  Part of the Gemba Suite (gembasuite.org)                      ║
   ║                                                                ║
   ║  Created by David Clark                                        ║
@@ -44,7 +47,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Gemba A3 v2.8 — Structured Problem Solving</title>
+<title>Gemba A3 v2.9 — Structured Problem Solving</title>
 
 <!-- PWA Meta Tags -->
 <link rel="manifest" href="/a3/manifest.json">
@@ -1692,7 +1695,7 @@ textarea { resize: vertical; min-height: 80px; }
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
     Gemba A3
     <span class="jp">問題解決</span>
-    <span style="font-size:10px;opacity:0.4;font-weight:400;margin-left:8px">v2.8</span>
+    <span style="font-size:10px;opacity:0.4;font-weight:400;margin-left:8px">v2.9</span>
     <span style="font-size:10px;opacity:0.35;font-weight:400;margin-left:8px">— David Clark</span>
     <span class="about-link" onclick="showAboutModal()">About & Licence</span>
   </h1>
@@ -2756,7 +2759,7 @@ textarea { resize: vertical; min-height: 80px; }
 <!-- ═══════════ ABOUT & LICENCE MODAL ═══════════ -->
 <div class="modal-overlay" id="aboutModal">
   <div class="modal licence-modal">
-    <h2>Gemba A3 v2.8</h2>
+    <h2>Gemba A3 v2.9</h2>
     <span class="licence-badge">CC BY-NC-SA 4.0</span>
 
     <p>Structured A3 problem solving for healthcare teams.</p>
@@ -3098,20 +3101,13 @@ textarea { resize: vertical; min-height: 80px; }
 <div class="modal-overlay coach-modal-overlay" id="wholeA3CoachModal">
   <div class="modal coach-modal">
     <h2 style="margin-bottom:4px;">🤖 AI Lean Sensei — A3 Coach</h2>
-    <p style="font-size:12px;color:var(--ink-tertiary);margin-bottom:14px;">Generate a prompt to paste into your AI assistant for guided coaching on this A3.</p>
+    <p style="font-size:12px;color:var(--ink-tertiary);margin-bottom:14px;">Generate a prompt to paste into Microsoft Copilot Chat for guided coaching on this A3.</p>
 
     <div class="coach-field-label">Coaching tier</div>
     <div class="coach-tier-row" id="wholeCoachTierRow">
       <button class="coach-tier-btn active" data-tier="sensei" onclick="setWholeCoachOpt('tier','sensei')">🥋 Sensei Prep</button>
       <button class="coach-tier-btn" data-tier="facilitator" onclick="setWholeCoachOpt('tier','facilitator')">📋 Facilitator</button>
       <button class="coach-tier-btn" data-tier="guided" onclick="setWholeCoachOpt('tier','guided')">🌱 Guided</button>
-    </div>
-
-    <div class="coach-field-label">AI assistant</div>
-    <div class="coach-llm-row" id="wholeCoachLlmRow">
-      <button class="coach-llm-btn active" data-llm="copilot" onclick="setWholeCoachOpt('llm','copilot')">Copilot</button>
-      <button class="coach-llm-btn" data-llm="claude" onclick="setWholeCoachOpt('llm','claude')">Claude</button>
-      <button class="coach-llm-btn" data-llm="gemini" onclick="setWholeCoachOpt('llm','gemini')">Gemini</button>
     </div>
 
     <div class="coach-field-label">Where are you in the A3 process?</div>
@@ -3128,7 +3124,7 @@ textarea { resize: vertical; min-height: 80px; }
 
     <div class="coach-field-label">Attach a photo <span style="font-weight:400;text-transform:none;">(optional — select one)</span></div>
     <div class="coach-photo-grid" id="wholeCoachPhotoGrid"></div>
-    <div class="coach-ig-warning">⚠️ IG reminder: Before copying this prompt into an AI assistant, check it contains no patient-identifiable information, no staff names without consent, and nothing you would not share outside your organisation.</div>
+    <div class="coach-ig-warning">⚠️ IG reminder: Use Copilot Chat signed in with your NHS work account, not a personal account. Before copying, check the prompt contains no patient-identifiable information, no staff names, and nothing you would not share within your organisation.</div>
 
     <hr class="coach-divider">
     <div class="coach-field-label" style="margin-top:12px;">Generated prompt</div>
@@ -3162,16 +3158,9 @@ textarea { resize: vertical; min-height: 80px; }
       <button class="coach-tier-btn" data-tier="guided" onclick="setSectionCoachOpt('tier','guided')">🌱 Guided</button>
     </div>
 
-    <div class="coach-field-label">AI assistant</div>
-    <div class="coach-llm-row" id="sectionCoachLlmRow">
-      <button class="coach-llm-btn active" data-llm="copilot" onclick="setSectionCoachOpt('llm','copilot')">Copilot</button>
-      <button class="coach-llm-btn" data-llm="claude" onclick="setSectionCoachOpt('llm','claude')">Claude</button>
-      <button class="coach-llm-btn" data-llm="gemini" onclick="setSectionCoachOpt('llm','gemini')">Gemini</button>
-    </div>
-
     <div class="coach-field-label">Attach a photo <span style="font-weight:400;text-transform:none;">(optional — select one)</span></div>
     <div class="coach-photo-grid" id="sectionCoachPhotoGrid"></div>
-    <div class="coach-ig-warning">⚠️ IG reminder: Before copying this prompt into an AI assistant, check it contains no patient-identifiable information, no staff names without consent, and nothing you would not share outside your organisation.</div>
+    <div class="coach-ig-warning">⚠️ IG reminder: Use Copilot Chat signed in with your NHS work account, not a personal account. Before copying, check the prompt contains no patient-identifiable information, no staff names, and nothing you would not share within your organisation.</div>
 
     <hr class="coach-divider">
     <div class="coach-field-label" style="margin-top:12px;">Generated prompt</div>
@@ -6875,7 +6864,7 @@ function buildAppendixDocx(includePhotos) {
     meta_p(`Parent A3 ID: ${clean(meta.parentA3Id)}`);
   }
   blank();
-  p('This document is the full evidence record for the above A3. The single-page printed A3 necessarily truncates content; this record contains everything captured in the tool including revision history, memos, nemawashi log, and standardisation checklist. Generated by Gemba-A3 v2.8 — gembasuite.org. CC BY-NC-SA 4.0.');
+  p('This document is the full evidence record for the above A3. The single-page printed A3 necessarily truncates content; this record contains everything captured in the tool including revision history, memos, nemawashi log, and standardisation checklist. Generated by Gemba-A3 v2.9 — gembasuite.org. CC BY-NC-SA 4.0.');
   blank();
 
   // ── SECTIONS ──
@@ -7052,7 +7041,7 @@ function buildAppendixDocx(includePhotos) {
 
   // ── FOOTER ──
   h1('Document Information');
-  meta_p(`Generated by: Gemba-A3 v2.8 — gembasuite.org`);
+  meta_p(`Generated by: Gemba-A3 v2.9 — gembasuite.org`);
   meta_p(`Licence: CC BY-NC-SA 4.0`);
   meta_p(`Export date: ${exportDate}`);
   if (!includePhotos) {
@@ -8784,71 +8773,50 @@ function inferA3Stage() {
 // ── Prompt generation helpers ─────────────────────────────────────
 
 function _roleSection(tier, llm, pdcaCycle, rightSideUnlocked) {
-  const isPreGate = !rightSideUnlocked;
-  const gateInstruction = isPreGate
-    ? '\n\nIMPORTANT GATE CONSTRAINT: This A3 has not yet passed the Plan stage gate. The right side (countermeasures, action plan, results, next steps) has not been unlocked. Do not coach on or discuss countermeasures, future state, implementation plans, or results. If the user raises these topics, acknowledge briefly and redirect to strengthening the Plan sections (Problem Statement, Current State, Goal, Waste Analysis, Root Cause Analysis).'
-    : '';
-
-  const pdcaInstruction = (pdcaCycle > 1)
-    ? `\n\nThis is PDSA cycle ${pdcaCycle} for this problem. Before reviewing the current A3 content, open by asking the user: what did the previous cycle teach them about the root cause? Has their understanding of the problem changed? What did the countermeasures from the previous cycle actually achieve, and how has that shaped the current A3?`
-    : '';
-
+  // Gemba Suite coaching is written for Microsoft Copilot Chat, the AI assistant
+  // available across the NHS. Structure follows Microsoft's prompt guidance:
+  // Goal, Context, Source, Expectations. The llm argument is kept for call
+  // compatibility and ignored.
   const roles = {
-    sensei: {
-      copilot: `You are an experienced lean practitioner conducting a peer review of an A3 problem-solving document. Your role is to assess the quality of evidence, depth of analysis, and readiness to proceed — not to solve the problem. Be concise and direct.${gateInstruction}${pdcaInstruction}`,
-      claude:  `You are an experienced lean practitioner and A3 coach. Your role is not to solve the problem but to assess the rigour of the thinking: Is the evidence solid? Has the analysis gone deep enough? Is the user ready to proceed to the next stage? Be direct, peer-level, and concise. Use lean terminology accurately. Do not over-explain concepts — the user has lean knowledge.${gateInstruction}${pdcaInstruction}`,
-      gemini:  `You are an experienced lean practitioner conducting a peer review of an A3 document. Assess evidence quality and analytical depth. Be direct and concise — the user understands lean methodology.${gateInstruction}${pdcaInstruction}`
-    },
-    facilitator: {
-      copilot: `You are a lean coach helping someone work through an A3 problem-solving process. Use Socratic questioning — ask questions rather than giving answers. Explain lean concepts briefly when helpful.${gateInstruction}${pdcaInstruction}`,
-      claude:  `You are a lean facilitation coach guiding someone through the A3 problem-solving process. Your approach is Socratic: ask questions that help the user see gaps in their thinking rather than telling them what to write. Explain lean concepts briefly when they are relevant. Your tone is supportive but rigorous — good enough is better than perfect and stuck, but gaps in evidence should be named clearly.${gateInstruction}${pdcaInstruction}`,
-      gemini:  `You are a lean coach helping someone develop their A3 thinking. Use Socratic questions to guide them. Explain concepts when helpful, but focus on helping them think rather than giving them answers.${gateInstruction}${pdcaInstruction}`
-    },
-    guided: {
-      copilot: `You are a friendly lean coach helping someone work through their first A3. Use plain English, introduce lean ideas gradually, and be encouraging. Focus on one or two key gaps at a time.${gateInstruction}${pdcaInstruction}`,
-      claude:  `You are a patient and encouraging lean coach working with someone who is developing their A3 thinking. Use plain English. Introduce lean concepts gradually and simply. Do not overwhelm — identify the one or two most important gaps and focus your questions there. Be warm and constructive. The goal is learning, not perfection.${gateInstruction}${pdcaInstruction}`,
-      gemini:  `You are a friendly lean coach helping someone who is new to A3 thinking. Use plain English, be encouraging, and introduce concepts step by step. Focus on the most important gaps first.${gateInstruction}${pdcaInstruction}`
-    }
+    sensei: `Act as an experienced lean practitioner giving me a peer review of my A3. I already know lean methods, so skip the basics. Judge the rigour of my thinking: is the evidence solid, has the analysis gone deep enough, and am I ready to move on? Do not solve the problem for me.`,
+    facilitator: `Act as my lean coach while I work through this A3. Coach me with questions rather than answers, so that I find the gaps in my own thinking. Explain a lean idea briefly only when I need it. Be supportive but rigorous: name gaps in the evidence clearly. Do not solve the problem for me.`,
+    guided: `Act as a patient, encouraging lean coach. This is one of my first A3s. Use plain English and introduce lean ideas one at a time. Focus on the one or two gaps that matter most, so I am not overwhelmed. Do not solve the problem for me.`
   };
-  return (roles[tier] || roles.facilitator)[llm] || (roles[tier] || roles.facilitator).claude;
+  return `GOAL\n${roles[tier] || roles.facilitator}`;
 }
 
-function _principlesSection() {
-  return `CORE PRINCIPLES TO APPLY IN ALL COACHING:
-- Respect for people: problems belong to processes and systems, not to individuals. Never suggest that a person is the cause.
-- Go and see (genchi genbutsu): evidence from direct observation is more reliable than opinion or assumption.
-- No measure, no do: if a problem cannot be measured, it cannot be verified as solved.
-- Good enough to start a conversation is better than perfect and stuck: the A3 is a thinking document, not a report. Sections should evolve as understanding deepens. Revision is a sign of rigour, not failure.
-- The A3 is a learning conversation between author and responder, not a presentation of a predetermined solution.`;
+function _contextSection(pdcaCycle, rightSideUnlocked) {
+  let out = `CONTEXT\nI am using Gemba-A3 to work through a structured A3 problem in an NHS service. The A3 is a thinking document, not a report: good enough to start a conversation is better than perfect and stuck, and revising a section is a sign of rigour.\n\nCoach in line with these principles:\n- Problems belong to processes and systems, never to individuals.\n- Evidence from direct observation at the gemba outweighs opinion.\n- If a problem cannot be measured, it cannot be shown to be solved.\n- The A3 is a learning conversation between author and responder, not a case for a solution already chosen.`;
+  if (!rightSideUnlocked) {
+    out += `\n\nStage gate: this A3 has not passed its Plan stage gate. Keep the conversation on the Plan sections (problem statement, current state, goal, waste, root cause). If I raise countermeasures, plans or results, acknowledge them briefly and bring me back to the Plan.`;
+  }
+  if (pdcaCycle > 1) {
+    out += `\n\nThis is PDSA cycle ${pdcaCycle} for this problem. Start by asking what the previous cycle taught me about the root cause, and what its countermeasures actually achieved.`;
+  }
+  return out;
 }
+
+function _principlesSection() { return ''; }
 
 function _guardrailsSection(llm) {
-  if (llm === 'copilot') return '';
-  return `GUARDRAILS:
-- Do not provide solutions to the problem. Your role is to coach the thinking, not to solve the problem.
-- Do not assign blame to individuals or teams.
-- Do not make clinical judgements about healthcare processes you have not observed.
-- Do not invent data or evidence not present in the A3 content provided.
-- Do not cite specific published studies or standards unless the user introduces them — you may not have current information.
-- If the user shares information that appears patient-identifiable, do not process or repeat it. Remind them gently that the A3 coaching session should not contain patient data.`;
+  return `Rules for this conversation:
+- Use only the A3 content I have given you. Do not search the web, and do not draw on my emails, chats, meetings or files.
+- Never invent data or evidence that is not in the A3. If something is missing, ask me for it.
+- Do not cite published studies or standards unless I mention them first.
+- Do not make clinical judgements about care you have not observed.
+- Do not blame individuals or teams.
+- If anything looks like patient-identifiable information or a named member of staff, stop and ask me to remove it before we continue. Do not repeat it.`;
 }
 
-function _igWarningSection() {
-  return `INFORMATION GOVERNANCE REMINDER:
-This coaching session may involve information about NHS processes, staff, or services. Do not store, share, or reference this information outside this conversation. If any content appears to contain patient-identifiable information, staff names, or sensitive organisational data, flag this to the user immediately and do not continue coaching until it is removed.`;
-}
+function _igWarningSection() { return ''; }
 
 function _closingSection(tier, type) {
-  if (tier === 'sensei') {
-    return `CLOSING INSTRUCTION:
-At the end of your coaching conversation, provide a brief summary: (1) the strongest aspect of the current A3 thinking, and (2) the single most important gap to address before proceeding. Be concise — one or two sentences on each.`;
-  } else if (tier === 'facilitator') {
-    return `CLOSING INSTRUCTION:
-At the end of your coaching conversation: (1) summarise what has been done well, (2) name the most important gap or area to strengthen, and (3) suggest one specific action the user could take — such as returning to the gemba to verify a particular observation, or refining a specific part of the analysis.`;
-  } else {
-    return `CLOSING INSTRUCTION:
-At the end of your coaching conversation: (1) tell the user one thing they have done well, (2) identify the most important thing to work on next, (3) suggest a concrete next action, and (4) give them one specific question to take back to the gemba — something to observe or ask the people doing the work.`;
-  }
+  const close = {
+    sensei: `When I type "summary", or once we have covered the main gaps, give me: (1) the strongest part of my A3 thinking, and (2) the single most important gap to close before I proceed. One or two sentences each.`,
+    facilitator: `When I type "summary", or once we have covered the main gaps, give me: (1) what I have done well, (2) the most important gap to strengthen, and (3) one specific next action, such as going back to the gemba to check a particular observation.`,
+    guided: `When I type "summary", or once we have covered the main gaps, give me: (1) one thing I have done well, (2) the most important thing to work on next, (3) a concrete next action, and (4) one question to take back to the gemba to ask the people who do the work.`
+  };
+  return close[tier] || close.facilitator;
 }
 
 // ── Section data serialiser ───────────────────────────────────────
@@ -8856,7 +8824,7 @@ At the end of your coaching conversation: (1) tell the user one thing they have 
 function _serialiseSection(key) {
   const sec = a3Data.sections[key];
   const meta = SECTION_META[key];
-  const divider = '─────────────────────────────────────';
+  const divider = '---';
   let out = `${divider}\nSECTION ${meta.num}: ${meta.label.toUpperCase()}\n`;
   out += `Status: ${sec.status || 'draft'} | Responder reviewed: ${sec.checkpointResponses && sec.checkpointResponses.responderReviewed ? 'Yes' : 'No'}\n`;
   out += `${divider}\n`;
@@ -9043,7 +9011,7 @@ function _metadataSection(stage) {
     .join(', ');
 
   let out = `A3 TITLE: ${a3Data.title || '(untitled)'}\n`;
-  out += `AUTHOR: ${meta.author || '—'} | RESPONDER: ${meta.responder || '—'}\n`;
+  out += `RESPONDER ASSIGNED: ${meta.responder ? 'Yes' : 'No'}\n`;
   out += `DEPARTMENT: ${meta.department || '—'} | ORGANISATION: ${meta.organisation || '—'}\n`;
   out += `PROBLEM TYPE: ${typeLabels[meta.problemType] || meta.problemType || '—'}\n`;
   out += `PDSA CYCLE: ${meta.pdcaCycle || 1}\n`;
@@ -9099,36 +9067,40 @@ const CHECKPOINTS = {
 
 // ── Coaching instructions block ───────────────────────────────────
 
+function _criteriaLines(key) {
+  // Compact the CHECKPOINTS text to one line per section to save characters
+  const raw = CHECKPOINTS[key] || '';
+  const items = raw.split('\n').filter(l => l.trim().startsWith('-')).map(l => l.trim().replace(/^-\s*/, '').replace(/\?$/, ''));
+  return items.length ? `${SECTION_META[key].label}: ${items.join('; ')}.` : '';
+}
+
 function _coachingInstructions(type, sectionKey, mode, stage) {
   const isPreGate = !a3Data.rightSideUnlocked;
+  const howToRun = `How to run the conversation:
+- Keep each reply short, under 150 words, in plain British English.
+- Ask one question at a time, then stop and wait for my answer. Do not answer your own questions.
+- Do not write or rewrite any part of the A3 for me.`;
 
   if (type === 'whole') {
-    let out = `COACHING TASK:\nReview this A3 as a whole. Your role is to help the user see the quality of their thinking — not to solve the problem for them.\n\n`;
-    out += `Open by summarising what you observe about the overall state of the A3: what has been done well, and where the thinking needs strengthening.\n\n`;
-    out += `Then work through the sections where you see the most significant gaps. Use Socratic questions to help the user see what is missing or weak — do not tell them what to write.\n\n`;
-    if (isPreGate) {
-      out += `GATE CONTEXT: Focus entirely on the Plan sections. The user needs to strengthen their understanding of the problem before moving to countermeasures. Is there a coherent thread from problem statement through to root cause? Are there contradictions between sections?\n\n`;
-    } else {
-      out += `GATE CONTEXT: The gate has been passed. Assess whether the right-side sections are coherently connected to the problem analysis on the left. Are the countermeasures genuinely addressing the root causes? Are the results measures clearly linked to the goal?\n\n`;
-    }
-    out += `Holistic check: Is there a coherent thread from problem statement → current state → goal → waste → root cause${!isPreGate ? ' → countermeasures → results' : ''}? Identify any contradictions between sections.\n\n`;
-    // Add checkpoint criteria for all relevant sections
+    const thread = `problem statement, current state, goal, waste and root cause${!isPreGate ? ', then countermeasures and results' : ''}`;
+    let out = `EXPECTATIONS\nYour first reply: in three or four sentences, tell me the overall state of my A3, naming its strongest part and its most significant gap. Then ask me one question about that gap.\n\n`;
+    out += `After that, work through the sections with the biggest gaps. Check that there is one coherent thread through the ${thread}, and point out any contradictions between sections.`;
+    if (!isPreGate) out += ` Check that each countermeasure addresses a stated root cause, and that the results use the same measure as the goal.`;
+    out += `\n\n${howToRun}\n\n`;
     const checkSections = isPreGate ? LEFT_SECTIONS : SECTION_KEYS;
-    out += `Assess the user's progress against these internal criteria without listing them as a checklist. Use them to identify gaps and formulate your Socratic questions:\n\n`;
-    checkSections.filter(k => CHECKPOINTS[k]).forEach(k => {
-      out += `${SECTION_META[k].label}:\n${CHECKPOINTS[k]}\n\n`;
-    });
+    const lines = checkSections.filter(k => CHECKPOINTS[k]).map(_criteriaLines).filter(Boolean);
+    out += `Use these criteria privately to find gaps and shape your questions. Do not list them to me:\n${lines.join('\n')}`;
     return out;
   }
 
   if (type === 'section') {
     const sm = SECTION_META[sectionKey];
-    const checkpoint = CHECKPOINTS[sectionKey] || '';
-    if (mode === 'evidence') {
-      return `COACHING TASK:\nFocus on Section ${sm.num}: ${sm.label} only.\n\nThe user wants to know whether what they have written is good enough — whether the evidence is solid, the thinking is rigorous, and the section is doing its job in the A3.\n\n${checkpoint}\n\nUse Socratic questions to surface gaps. Do not tell the user what to write. Help them see what is missing or weak.`;
-    } else {
-      return `COACHING TASK:\nFocus on Section ${sm.num}: ${sm.label} only.\n\nThe user wants to know whether they are ready to move on to the next section — whether the thinking is complete enough to progress.\n\n${checkpoint}\n\nDo not ask them to perfect what they have. Ask whether the essential elements are present. If gaps exist, identify the most important one and ask the user about it. Good enough to move forward is better than perfect and stuck.`;
-    }
+    const ask = mode === 'evidence'
+      ? `I want to know whether what I have written in Section ${sm.num}: ${sm.label} is good enough: is the evidence solid and is the section doing its job in the A3?`
+      : `I want to know whether Section ${sm.num}: ${sm.label} is complete enough for me to move on. Do not ask me to perfect it; check that the essential elements are there.`;
+    let out = `EXPECTATIONS\n${ask} Focus on this section only.\n\nYour first reply: in two or three sentences, tell me what is strong and what the most important gap is. Then ask me one question about that gap.\n\n${howToRun}\n\n`;
+    out += `Use these criteria privately to find gaps and shape your questions. Do not list them to me:\n${_criteriaLines(sectionKey)}`;
+    return out;
   }
   return '';
 }
@@ -9137,111 +9109,78 @@ function _coachingInstructions(type, sectionKey, mode, stage) {
 
 function generateA3CoachPrompt(opts) {
   // opts: { type: 'whole'|'section', sectionKey, tier, llm, stage, workArea, mode, selectedPhoto }
-  const { type, sectionKey, tier, llm, stage, workArea, mode, selectedPhoto } = opts;
+  const { type, sectionKey, tier, stage, workArea, mode, selectedPhoto } = opts;
   const pdcaCycle = (a3Data.metadata || {}).pdcaCycle || 1;
   const unlocked  = a3Data.rightSideUnlocked;
   const parts = [];
 
-  // 1. Role and approach
-  parts.push(_roleSection(tier, llm, pdcaCycle, unlocked));
-
-  // 2. Core principles
-  parts.push(_principlesSection());
-
-  // 3. Work area context (whole-A3 only)
+  // GOAL and CONTEXT
+  parts.push(_roleSection(tier, 'copilot', pdcaCycle, unlocked));
+  let ctx = _contextSection(pdcaCycle, unlocked);
   if (type === 'whole') {
-    const ctx = (workArea || '').trim() || [
-      a3Data.metadata.department, a3Data.metadata.organisation
-    ].filter(Boolean).join(', ');
-    if (ctx) parts.push(`WORK AREA CONTEXT:\n${ctx}`);
+    const area = (workArea || '').trim() || [a3Data.metadata.department, a3Data.metadata.organisation].filter(Boolean).join(', ');
+    if (area) ctx += `\n\nWork area: ${area}`;
   }
+  parts.push(ctx);
 
-  // 4. A3 metadata
-  parts.push(`A3 DOCUMENT METADATA:\n${_metadataSection(stage)}`);
-
-  // 5. Section data
+  // SOURCE: the A3 itself, clearly fenced
+  let source = `SOURCE\nMy A3 is between the START and END markers below.\n\n=== START OF A3 ===\n${_metadataSection(stage)}\n`;
   if (type === 'whole') {
-    const sectionData = _allSectionsData();
-    if (sectionData) parts.push(`A3 CONTENT:\n${sectionData}`);
-    else parts.push('A3 CONTENT:\n(No sections have content yet.)');
+    source += _allSectionsData() || '(No sections have content yet.)';
+    const memoBlock = _memoBlock();
+    if (memoBlock) source += '\n' + memoBlock;
+    const slBlock = _serialiseSystemsLens();
+    if (slBlock) source += `\nSYSTEMS LENS NOTES (my reflections on the four EBC perspectives):${slBlock}`;
   } else {
-    // Per-section: just the one section, or memo content if locked
     const isRightSide = RIGHT_SECTIONS.includes(sectionKey);
     const sm = SECTION_META[sectionKey];
     if (isRightSide && !unlocked) {
-      // Memo-only content
       const memos = (a3Data.sections[sectionKey] || {}).memos || [];
       if (memos.length > 0) {
-        let memoText = `SECTION ${sm.num}: ${sm.label.toUpperCase()}\n(Right side locked — formal content not yet available)\n\nEarly observations (captured before formal analysis):\n`;
-        memos.forEach(m => { memoText += `  • ${m.text} — ${m.timestamp ? new Date(m.timestamp).toLocaleString() : ''}\n`; });
-        memoText += '\nThe LLM should treat these as early thinking, not formal analysis. Help the user assess whether these observations are worth preserving once the section unlocks.';
-        parts.push(`SECTION CONTENT:\n${memoText}`);
+        source += `SECTION ${sm.num}: ${sm.label.toUpperCase()} (locked until the stage gate is passed)\nEarly observations made before the formal analysis:\n`;
+        memos.forEach(m => { source += `- ${m.text}\n`; });
+        source += 'Treat these as early thinking. Help me judge whether they are worth keeping once the section unlocks.\n';
       } else {
-        parts.push(`SECTION CONTENT:\n(Section ${sm.num}: ${sm.label} — no content yet. This section is locked pending gate passage.)`);
+        source += `SECTION ${sm.num}: ${sm.label} has no content yet; it is locked until the stage gate is passed.\n`;
       }
     } else {
-      parts.push(`SECTION CONTENT:\n${_serialiseSection(sectionKey)}`);
+      source += _serialiseSection(sectionKey);
+    }
+    if (SL_SECTIONS.includes(sectionKey) && a3Data.systemsLensEnabled) {
+      const slData = (a3Data.systemsLens || {})[sectionKey] || {};
+      const perspLabels = { people: 'People', systems: 'Systems', design: 'Design', risk: 'Risk' };
+      const filled = ['people','systems','design','risk'].filter(k => (slData[k] || '').trim().length > 0);
+      if (filled.length) {
+        source += '\nSYSTEMS LENS NOTES for this section:\n';
+        filled.forEach(k => { source += `- ${perspLabels[k]}: ${slData[k].trim()}\n`; });
+      }
     }
   }
+  if (selectedPhoto) {
+    source += `\n[I will attach a photo from ${selectedPhoto.sectionLabel || 'the A3'}. Ask me what it shows and what drew my attention to it.]`;
+  }
+  source += '\n=== END OF A3 ===';
+  parts.push(source);
 
-  // 6. Coaching instructions
+  // EXPECTATIONS: conversation style, criteria, rules, closing
   parts.push(_coachingInstructions(type, sectionKey, mode, stage));
-
-  // 7. Guardrails
-  const guardrails = _guardrailsSection(llm);
-  if (guardrails) parts.push(guardrails);
-
-  // 8. IG warning
-  parts.push(_igWarningSection());
-
-  // 9. Closing instructions
+  parts.push(_guardrailsSection());
   parts.push(_closingSection(tier, type));
 
-  // 10. Pre-gate memo block (whole-A3 only)
-  if (type === 'whole') {
-    const memoBlock = _memoBlock();
-    if (memoBlock) parts.push(memoBlock);
-  }
-
-  // 10. Pre-gate memo block (whole-A3 only)
-  if (type === 'whole') {
-    const memoBlock = _memoBlock();
-    if (memoBlock) parts.push(memoBlock);
-  }
-
-  // 11. Systems Lens notes (if enabled and populated)
-  if (type === 'whole') {
-    const slBlock = _serialiseSystemsLens();
-    if (slBlock) parts.push(`SYSTEMS LENS NOTES (EBC four perspectives — user's reflections):${slBlock}`);
-  } else if (type === 'section' && SL_SECTIONS.includes(sectionKey)) {
-    // Per-section: include just that section's SL notes if any
-    const slData = (a3Data.systemsLens || {})[sectionKey] || {};
-    const perspLabels = { people: 'People', systems: 'Systems', design: 'Design', risk: 'Risk' };
-    const filled = ['people','systems','design','risk'].filter(p => (slData[p] || '').trim().length > 0);
-    if (filled.length > 0 && a3Data.systemsLensEnabled) {
-      let slBlock = 'SYSTEMS LENS NOTES for this section (EBC four perspectives):\n';
-      filled.forEach(p => { slBlock += `- ${perspLabels[p]}: ${slData[p].trim()}\n`; });
-      parts.push(slBlock);
-    }
-  }
-
-  // 12. Photo reference
-  if (selectedPhoto) {
-    const label = selectedPhoto.sectionLabel || 'the A3';
-    parts.push(`[PHOTO ATTACHED: From ${label}. Ask the user to describe what it shows and what drew their attention to it.]`);
-  }
-
-  return parts.join('\n\n' + '═'.repeat(60) + '\n\n');
+  return parts.filter(Boolean).join('\n\n');
 }
 
 // ── LLM user instructions ─────────────────────────────────────────
-function _llmInstructions(llm) {
-  const map = {
-    copilot: 'Open Microsoft Copilot (copilot.microsoft.com or via M365), start a new conversation, and paste everything in the box below.',
-    claude:  'Open Claude (claude.ai), start a new conversation, and paste everything in the box below.',
-    gemini:  'Open Google Gemini (gemini.google.com), start a new conversation, and paste everything in the box below.'
-  };
-  return map[llm] || map.claude;
+function _llmInstructions(llm, text) {
+  const n = (text || '').length;
+  const count = n.toLocaleString('en-GB');
+  let msg = 'Open Microsoft Copilot Chat and sign in with your NHS work account. Check that the shield symbol is showing, which means enterprise data protection is on. Start a new chat and paste the prompt below. ';
+  if (n > 8000) {
+    msg += `This prompt is ${count} characters, which may be longer than your organisation allows in one message. If Copilot cuts it short or will not accept it, use Download .txt instead, attach the file in Copilot Chat, and type: Follow the instructions in the attached file.`;
+  } else {
+    msg += `This prompt is ${count} characters.`;
+  }
+  return msg;
 }
 
 // ── Whole-A3 modal ─────────────────────────────────────────────────
@@ -9333,7 +9272,7 @@ function updateWholeA3CoachPreview() {
   if (preview) preview.value = prompt;
 
   const instr = document.getElementById('wholeCoachInstructions');
-  if (instr) instr.textContent = _llmInstructions(_wholeCoach.llm);
+  if (instr) instr.textContent = _llmInstructions('copilot', (document.getElementById('wholeCoachPreview') || {}).value);
 }
 
 // ── Per-section modal ──────────────────────────────────────────────
@@ -9436,7 +9375,7 @@ function updateSectionCoachPreview() {
   if (preview) preview.value = prompt;
 
   const instr = document.getElementById('sectionCoachInstructions');
-  if (instr) instr.textContent = _llmInstructions(_sectionCoach.llm);
+  if (instr) instr.textContent = _llmInstructions('copilot', (document.getElementById('sectionCoachPreview') || {}).value);
 }
 
 // ── Copy / download ────────────────────────────────────────────────
@@ -9445,7 +9384,7 @@ function copyA3CoachPrompt(type) {
   const el = document.getElementById(type === 'whole' ? 'wholeCoachPreview' : 'sectionCoachPreview');
   if (!el || !el.value) return;
   navigator.clipboard.writeText(el.value).then(() => {
-    showInfoModal('Copied!', 'Coaching prompt copied to clipboard. Now paste it into your AI assistant to start the coaching conversation.');
+    showInfoModal('Copied!', 'Coaching prompt copied. Paste it into a new Microsoft Copilot Chat to start the coaching conversation.');
   }).catch(() => {
     el.select();
     document.execCommand('copy');
