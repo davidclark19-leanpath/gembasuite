@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#181c1c">
-  <title>A3 Thinking: PDCA Problem Solving with Gemba-A3 — Gemba Suite</title>
+  <title>A3 Thinking: PDSA Problem Solving with Gemba-A3 — Gemba Suite</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -458,7 +458,7 @@
     .sec-plan { background: var(--primary-container); color: var(--on-primary); }
     .sec-dca { background: var(--accent-warm-container); color: var(--on-accent-warm); }
 
-    /* ── PDCA phase labels ── */
+    /* ── PDSA phase labels ── */
     .pdca-badge {
       display: inline-block;
       font-size: 10px;
@@ -735,8 +735,8 @@
 <div class="page-hero">
   <div class="container">
     <p class="hero-eyebrow">Full Guide · A3 Problem Solving</p>
-    <h1>A3 Thinking: PDCA Problem Solving with Gemba-A3</h1>
-    <p>The complete guide — PDCA cycle, the four types of problem, stage-gate discipline, evidence import, and a full walkthrough of Gemba-A3 v2.5.</p>
+    <h1>A3 Thinking: PDSA Problem Solving with Gemba-A3</h1>
+    <p>The complete guide — PDSA cycle, the four types of problem, stage-gate discipline, evidence import, and a full walkthrough of Gemba-A3 v2.5.</p>
     <div class="hero-meta">
       <span class="hero-badge">v2.5 — May 2026</span>
       <span class="hero-badge">Healthcare Improvement Edition</span>
@@ -752,7 +752,7 @@
     <p class="toc-title">Contents</p>
     <ul class="toc-list">
       <li><a href="#s1"><span class="toc-num">1</span>Overview</a></li>
-      <li><a href="#s2"><span class="toc-num">2</span>The PDCA Approach</a></li>
+      <li><a href="#s2"><span class="toc-num">2</span>The PDSA Approach</a></li>
       <li><a href="#s3"><span class="toc-num">3</span>Four Types of Problem</a></li>
       <li><a href="#s4"><span class="toc-num">4</span>How to Work Through an A3</a></li>
       <li><a href="#s5"><span class="toc-num">5</span>Installing Gemba-A3</a></li>
@@ -790,7 +790,7 @@
       <h3>What you will learn</h3>
       <ul class="steps-list" style="gap: 8px;">
         <li><span style="color: var(--primary-container); font-size: 14px; margin-top:2px;">→</span><span class="step-content">What A3 thinking is and why it matters</span></li>
-        <li><span style="color: var(--primary-container); font-size: 14px; margin-top:2px;">→</span><span class="step-content">How the PDCA cycle structures every A3</span></li>
+        <li><span style="color: var(--primary-container); font-size: 14px; margin-top:2px;">→</span><span class="step-content">How the PDSA cycle structures every A3</span></li>
         <li><span style="color: var(--primary-container); font-size: 14px; margin-top:2px;">→</span><span class="step-content">How to classify your problem using the four types of problem framework</span></li>
         <li><span style="color: var(--primary-container); font-size: 14px; margin-top:2px;">→</span><span class="step-content">How to work through the nine sections of an A3 with evidence from the gemba</span></li>
         <li><span style="color: var(--primary-container); font-size: 14px; margin-top:2px;">→</span><span class="step-content">How to use the stage gate to maintain discipline — Plan before Do</span></li>
@@ -818,11 +818,11 @@
     </div>
 
     <!-- ══════════════════════════════════
-         SECTION 2: PDCA APPROACH
+         SECTION 2: PDSA APPROACH
     ══════════════════════════════════ -->
     <div class="section-header" id="s2">
       <div class="section-num-badge">2</div>
-      <h2>A3 Problem Solving — The PDCA Approach</h2>
+      <h2>A3 Problem Solving — The PDSA Approach</h2>
     </div>
     <div class="section-body">
 
@@ -831,15 +831,15 @@
 
       <p>A3 thinking was developed as part of the Toyota Production System (TPS) and brought to wider practice as a key lean tool through the book <em>Managing to Learn</em> (Lean Enterprise Institute, 2008). The A3 is much more than a document. Its ultimate goal is not just to solve the problem at hand, but to make the process of problem solving transparent and teachable in a way that creates an organisation of thinking, learning problem solvers.</p>
 
-      <h3>The PDCA Cycle</h3>
-      <p>Every A3 follows the PDCA (Plan, Do, Check, Act) cycle — sometimes called PDSA (Plan, Do, Study, Act). The A3 is divided into a left side and a right side that map directly to this cycle:</p>
+      <h3>The PDSA Cycle</h3>
+      <p>Every A3 follows the PDSA (Plan, Do, Study, Act) cycle. Much of the Toyota and A3 literature calls it PDSA (Plan, Do, Check, Act); it is the same cycle. Gemba Suite follows Deming in using Study, because the point of the third step is to learn from the gap between what you predicted and what happened, not simply to inspect the result. The A3 is divided into a left side and a right side that map directly to this cycle:</p>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Side</th>
-              <th>PDCA Phase</th>
+              <th>PDSA Phase</th>
               <th>Sections</th>
               <th>What happens here</th>
             </tr>
@@ -853,7 +853,7 @@
             </tr>
             <tr>
               <td><strong>Right</strong></td>
-              <td><span class="pdca-badge pdca-do">Do</span> <span class="pdca-badge pdca-check">Check</span> <span class="pdca-badge pdca-act">Act</span></td>
+              <td><span class="pdca-badge pdca-do">Do</span> <span class="pdca-badge pdca-check">Study</span> <span class="pdca-badge pdca-act">Act</span></td>
               <td>6 – 9</td>
               <td>Design countermeasures (not solutions), plan actions, test them, measure results, and standardise what works.</td>
             </tr>
@@ -877,7 +877,7 @@
         <span class="callout-icon">🔁</span>
         <div class="callout-body">
           <p class="callout-label">Remember</p>
-          <p>Every A3 is a PDCA cycle. Every new future state you achieve becomes a new current state with further potential for improvement. The goal is not perfection — it is learning.</p>
+          <p>Every A3 is a PDSA cycle. Every new future state you achieve becomes a new current state with further potential for improvement. The goal is not perfection — it is learning.</p>
         </div>
       </div>
     </div>
@@ -913,7 +913,7 @@
               <td><span class="type-badge type-2">Type 2</span></td>
               <td><strong>Gap from Standard</strong></td>
               <td>There is a gap between where you are and where you should be. The standard is known but performance falls short. Most NHS improvement projects are Type 2.</td>
-              <td>Full nine-section A3. Classic PDCA. Start here if unsure.</td>
+              <td>Full nine-section A3. Classic PDSA. Start here if unsure.</td>
             </tr>
             <tr>
               <td><span class="type-badge type-3">Type 3</span></td>
@@ -1002,7 +1002,7 @@
           <span class="sec-badge sec-dca">7</span>
           <div class="nine-section-text">
             <strong>Action Plan</strong>
-            <span>Who will do what, by when? Named owner, defined timescale, status, and PDCA phase. Keep actions small enough to complete within one PDCA cycle.</span>
+            <span>Who will do what, by when? Named owner, defined timescale, status, and PDSA phase. Keep actions small enough to complete within one PDSA cycle.</span>
           </div>
         </div>
         <div class="nine-section-item">
@@ -1016,7 +1016,7 @@
           <span class="sec-badge sec-dca">9</span>
           <div class="nine-section-text">
             <strong>Next Steps</strong>
-            <span>What remains? Follow-up actions, handover responsibilities, standardisation, and the next PDCA cycle. Use the panel grid to structure actions, owners, and timescales visually. Every new future state is a new current state.</span>
+            <span>What remains? Follow-up actions, handover responsibilities, standardisation, and the next PDSA cycle. Use the panel grid to structure actions, owners, and timescales visually. Every new future state is a new current state.</span>
           </div>
         </div>
       </div>
@@ -1038,7 +1038,7 @@
               <th>Owner</th>
               <th>Due</th>
               <th>Status</th>
-              <th>PDCA</th>
+              <th>PDSA</th>
             </tr>
           </thead>
           <tbody>
@@ -1061,7 +1061,7 @@
               <td>S. Patel</td>
               <td>13 Jun 2026</td>
               <td>Not Started</td>
-              <td><span class="pdca-badge pdca-check">Check</span></td>
+              <td><span class="pdca-badge pdca-check">Study</span></td>
             </tr>
             <tr>
               <td>Review pilot results with team; decide adopt / adapt / abandon</td>
@@ -1134,7 +1134,7 @@
       <h2>Using Gemba-A3 v2.5</h2>
     </div>
     <div class="section-body">
-      <p>Gemba-A3 has three main tabs: <strong>Plan</strong> (sections 1–5), <strong>Do/Check/Act</strong> (sections 6–9), and <strong>Meta</strong> (project information, nemawashi, and export). A fourth tab, <strong>4C Response</strong>, appears only for Type 1 troubleshooting problems.</p>
+      <p>Gemba-A3 has three main tabs: <strong>Plan</strong> (sections 1–5), <strong>Do/Study/Act</strong> (sections 6–9), and <strong>Meta</strong> (project information, nemawashi, and export). A fourth tab, <strong>4C Response</strong>, appears only for Type 1 troubleshooting problems.</p>
 
       <h3>App Tabs</h3>
       <div class="tabs-list">
@@ -1148,7 +1148,7 @@
         <div class="tab-item">
           <div class="tab-num dca">D</div>
           <div class="tab-text">
-            <strong>Do/Check/Act — Sections 6–9</strong>
+            <strong>Do/Study/Act — Sections 6–9</strong>
             <span>Countermeasures, action plan, results, and next steps. Locked behind the stage gate until Plan sections are complete. Memo pads available on locked sections. Sections 8 and 9 include the full panel grid system — half/full-width text, image, and table panels. Section 8 also includes a dedicated table panel for before/after comparison data.</span>
           </div>
         </div>
@@ -1156,7 +1156,7 @@
           <div class="tab-num meta">M</div>
           <div class="tab-text">
             <strong>Meta — Project information, nemawashi, export</strong>
-            <span>Title, author, responder, department, organisation, PDCA cycle number. Nemawashi tracker. Print, export JSON, and AI coaching buttons.</span>
+            <span>Title, author, responder, department, organisation, PDSA cycle number. Nemawashi tracker. Print, export JSON, and AI coaching buttons.</span>
           </div>
         </div>
         <div class="tab-item">
@@ -1172,7 +1172,7 @@
       <p>When you create a new A3 project, you first classify the problem type (see <a href="#s3">Section 3</a>). Choose <span class="type-badge type-2">Type 2</span> (Gap from Standard) for most improvement work. Enter a title for your A3 — this should be specific enough that someone reading it knows what the problem is.</p>
 
       <h3>What Each Section Contains</h3>
-      <p>Each section in the Plan and Do/Check/Act tabs includes the same set of tools:</p>
+      <p>Each section in the Plan and Do/Study/Act tabs includes the same set of tools:</p>
 
       <div class="table-wrap">
         <table>
@@ -1228,17 +1228,17 @@
       <h3>Section 4: Waste Identified — DOWNTIME Categories</h3>
       <p>This section includes structured DOWNTIME waste categories. Tick the wastes you have observed and add evidence for each. If you have imported a VSM, the waste data can be cascaded automatically from your value stream map.</p>
 
-      <h3>The Do/Check/Act Tab</h3>
+      <h3>The Do/Study/Act Tab</h3>
       <p>While the left side (Plan) is incomplete, sections 6–9 are locked behind the stage gate (see <a href="#s7">Section 7</a>). You can jot timestamped memos on locked sections — capturing thoughts at the gemba that would otherwise be lost — but full editing, photos, and imports are unavailable until the gate is passed.</p>
 
       <h3>Section 7: Action Plan</h3>
-      <p>The action plan is a structured list. Each action has a description, named owner, due date, status (not started, in progress, complete, or blocked), and PDCA phase.</p>
+      <p>The action plan is a structured list. Each action has a description, named owner, due date, status (not started, in progress, complete, or blocked), and PDSA phase.</p>
 
       <h3>Section 9: New A3 from Here</h3>
       <p>If the A3 has revealed a deeper or different problem, you can create a new A3 project directly from Section 9. The new project inherits relevant context from the current A3.</p>
 
       <h3>Printing Your A3</h3>
-      <p>Click "Print A3" on the Meta tab to open a print-ready layout. The nine sections are arranged in the traditional A3 format: left side (Plan) on the left, right side (Do/Check/Act) on the right. Set your printer to landscape orientation and A3 paper size. If printing on A4, use "fit to page."</p>
+      <p>Click "Print A3" on the Meta tab to open a print-ready layout. The nine sections are arranged in the traditional A3 format: left side (Plan) on the left, right side (Do/Study/Act) on the right. Set your printer to landscape orientation and A3 paper size. If printing on A4, use "fit to page."</p>
 
       <p>The printed A3 includes concise text, small thumbnail images, Pareto charts, and a compact action plan table. Full evidence lives in the JSON export — the printed A3 is the thinking on one page.</p>
 
@@ -1259,7 +1259,7 @@
       <h2>The Stage Gate — Plan Before Countermeasures</h2>
     </div>
     <div class="section-body">
-      <p>Gemba-A3 enforces a stage gate between the left side (Plan, sections 1–5) and the right side (Do/Check/Act, sections 6–9). This is the single most important discipline in A3 thinking: <strong>you must understand the problem before you develop countermeasures.</strong></p>
+      <p>Gemba-A3 enforces a stage gate between the left side (Plan, sections 1–5) and the right side (Do/Study/Act, sections 6–9). This is the single most important discipline in A3 thinking: <strong>you must understand the problem before you develop countermeasures.</strong></p>
 
       <h3>How It Works</h3>
       <p>When you start a new A3, sections 6–9 are locked. Each locked section shows its title and a memo pad for jotting timestamped notes, but no full editing, photos, or imports. Work through sections 1–5 with evidence from the gemba.</p>
@@ -1470,7 +1470,7 @@
 
       <div class="closing-callout">
         <p class="motto">Go See · Ask Why · Respect People</p>
-        <p>Gemba-A3 was created to give improvement teams a disciplined, evidence-based home for their PDCA thinking. Problems are friends. They point to broken standards, never broken people.</p>
+        <p>Gemba-A3 was created to give improvement teams a disciplined, evidence-based home for their PDSA thinking. Problems are friends. They point to broken standards, never broken people.</p>
         <p class="cc-notice">© 2024–2026 David Clark. Licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0). Free for all healthcare improvement purposes. Full terms: gembasuite.org/licence</p>
       </div>
     </div>
@@ -1485,7 +1485,7 @@
     <div class="section-body">
       <p>Type 1 problems are troubleshooting situations: something has gone wrong, a known standard is not being met, and the situation needs immediate attention. The full nine-section A3 is not the right tool here — the problem is urgent and the standard already exists. What is needed is a rapid, structured response that contains the issue, corrects it, confirms the fix, and communicates what happened.</p>
 
-      <p>Gemba-A3 provides a 4C Rapid Response mode for Type 1 problems. When you select Type 1 during project creation, a dedicated 4C tab appears instead of the full Plan and Do/Check/Act tabs. The four Cs are:</p>
+      <p>Gemba-A3 provides a 4C Rapid Response mode for Type 1 problems. When you select Type 1 during project creation, a dedicated 4C tab appears instead of the full Plan and Do/Study/Act tabs. The four Cs are:</p>
 
       <div class="four-c-grid">
         <div class="four-c-card">

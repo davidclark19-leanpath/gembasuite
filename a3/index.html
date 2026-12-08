@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <!--
+  v2.8 copy change (no version bump): PDCA / Plan-Do-Check-Act terminology replaced with
+  PDSA / Plan-Do-Study-Act throughout the interface, print and AI coaching export. Data
+  field names (pdcaCycle, pdcaPhase, 'check') unchanged for backward compatibility.
   v2.8 fix (no version bump, bug fixes only): print preview no longer clips page 1 (section 5 was hidden below a scroll box);
   Systems Lens notes now print inside their own section instead of a combined box at the end of page 2;
   printed Pareto panels now show their caption and category names up to 24 characters (were cut at 8).
@@ -1715,7 +1718,7 @@ textarea { resize: vertical; min-height: 80px; }
 <!-- ═══════════ TAB BAR ═══════════ -->
 <nav class="tab-bar">
   <button class="active" onclick="switchTab('plan')">📋 Plan <span id="planBadge"></span></button>
-  <button onclick="switchTab('dca')">🔄 Do / Check / Act <span id="dcaBadge" class="tab-badge locked">🔒</span></button>
+  <button onclick="switchTab('dca')">🔄 Do / Study / Act <span id="dcaBadge" class="tab-badge locked">🔒</span></button>
   <button onclick="switchTab('meta')">⚙️ Meta</button>
   <button onclick="switchTab('4c')" style="display:none;">⚡ 4C Response</button>
 </nav>
@@ -2172,7 +2175,7 @@ textarea { resize: vertical; min-height: 80px; }
 
 </div>
 
-<!-- ═══════════ PANEL: DO / CHECK / ACT (Sections 6–9) ═══════════ -->
+<!-- ═══════════ PANEL: DO / STUDY / ACT (Sections 6–9) ═══════════ -->
 <div id="panel-dca" class="panel">
 
   <!-- Stage-gate banner (content set dynamically by applyUnlockState) -->
@@ -2608,7 +2611,7 @@ textarea { resize: vertical; min-height: 80px; }
         <input type="text" id="a3Organisation" placeholder="e.g. NHS Trust" oninput="saveToLocal()">
       </div>
       <div class="form-group">
-        <label>PDCA Cycle</label>
+        <label>PDSA Cycle</label>
         <input type="number" id="a3PdcaCycle" value="1" min="1" oninput="saveToLocal()">
       </div>
     </div>
@@ -2724,7 +2727,7 @@ textarea { resize: vertical; min-height: 80px; }
         <div class="type-info">
           <div class="type-name">Target-State (Kaizen)</div>
           <div class="type-desc">Current standards are being met, but you want to raise the bar to a new level of performance.</div>
-          <div class="type-tool">→ A3 with future state emphasis, PDCA experiments, option analysis</div>
+          <div class="type-tool">→ A3 with future state emphasis, PDSA experiments, option analysis</div>
         </div>
       </div>
 
@@ -2778,7 +2781,7 @@ textarea { resize: vertical; min-height: 80px; }
 
     <hr class="licence-divider">
 
-    <p style="font-size:11px; opacity:0.6; margin-top:8px;">It takes two to A3. Every A3 is a PDCA cycle. Problems are friends, not enemies.</p>
+    <p style="font-size:11px; opacity:0.6; margin-top:8px;">It takes two to A3. Every A3 is a PDSA cycle. Problems are friends, not enemies.</p>
 
     <div class="modal-actions">
       <button class="btn btn-outline" onclick="closeAboutModal()">Close</button>
@@ -2856,7 +2859,7 @@ textarea { resize: vertical; min-height: 80px; }
           onchange="document.getElementById('printOptA4Label').style.borderColor='var(--primary)';document.getElementById('printOptA3Label').style.borderColor='var(--grid)';">
         <div>
           <div style="font-size:13px;font-weight:600;color:var(--ink);">2×A4 Portrait — Two pages</div>
-          <div style="font-size:11px;color:var(--ink-tertiary);margin-top:2px;">Plan (sections 1–5) on page 1, Do/Check/Act (sections 6–9) on page 2. Works on any office printer. Display side by side for the full A3 view.</div>
+          <div style="font-size:11px;color:var(--ink-tertiary);margin-top:2px;">Plan (sections 1–5) on page 1, Do/Study/Act (sections 6–9) on page 2. Works on any office printer. Display side by side for the full A3 view.</div>
         </div>
       </label>
     </div>
@@ -2982,7 +2985,7 @@ textarea { resize: vertical; min-height: 80px; }
         <div class="print-preview-frame" id="printPreviewFrameLeft"></div>
       </div>
       <div>
-        <div style="font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;">Page 2 — Do / Check / Act (Sections 6–9)</div>
+        <div style="font-size:11px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;">Page 2 — Do / Study / Act (Sections 6–9)</div>
         <div class="print-preview-frame" id="printPreviewFrameRight"></div>
       </div>
     </div>
@@ -3017,7 +3020,7 @@ textarea { resize: vertical; min-height: 80px; }
           style="width:16px;height:16px;margin-top:2px;accent-color:var(--primary);">
         <div>
           <div style="font-size:13px;font-weight:600;color:var(--ink);">Type 3 — Target-State</div>
-          <div style="font-size:11px;color:var(--ink-tertiary);margin-top:1px;">No single standard deviation — pursuing an improved future state. PDCA experimentation approach.</div>
+          <div style="font-size:11px;color:var(--ink-tertiary);margin-top:1px;">No single standard deviation — pursuing an improved future state. PDSA experimentation approach.</div>
         </div>
       </label>
     </div>
@@ -3656,7 +3659,7 @@ textarea { resize: vertical; min-height: 80px; }
 }
 .action-del-btn:hover { opacity: 1; }
 
-/* PDCA phase mini toggle */
+/* PDSA phase mini toggle */
 .pdca-mini {
   display: flex; gap: 2px; margin-top: 4px;
 }
@@ -5614,7 +5617,7 @@ function renderCountermeasures() {
           <input type="text" value="${escHtml(cm.addressesRootCause)}" placeholder="${rcLabel}" onchange="updateCountermeasure('${cm.id}', 'addressesRootCause', this.value)">
           <div class="cm-testable">
             <input type="checkbox" ${cm.testable ? 'checked' : ''} onchange="updateCountermeasure('${cm.id}', 'testable', this.checked)">
-            <span>Can be tested through a PDCA experiment</span>
+            <span>Can be tested through a PDSA experiment</span>
           </div>
         </div>
         <button class="cm-del" onclick="deleteCountermeasure('${cm.id}')" title="Remove">×</button>
@@ -5677,6 +5680,11 @@ function setActionRAG(id, rag) {
   saveToLocal();
 }
 
+// PDSA display labels. Stored phase values stay plan/do/check/act so saved A3s and
+// exported JSON remain compatible; only the label shown to users changes.
+const PDSA_LABELS = { plan: 'PLAN', do: 'DO', check: 'STUDY', act: 'ACT' };
+function pdsaLabel(phase) { return PDSA_LABELS[phase] || 'PLAN'; }
+
 function setActionPDCA(id, phase) {
   const action = a3Data.sections.actionPlan.actions.find(a => a.id === id);
   if (!action) return;
@@ -5730,7 +5738,7 @@ function renderActionItems() {
       <th style="width:18%;">Owner</th>
       <th style="width:17%;">Target Date</th>
       <th style="width:12%;">RAG</th>
-      <th style="width:12%;">PDCA</th>
+      <th style="width:12%;">PDSA</th>
       <th style="width:6%;"></th>
     </tr></thead>
     <tbody>`;
@@ -5774,11 +5782,11 @@ function renderActionItems() {
           <button class="rag-btn rag-green ${a.ragStatus === 'green' ? 'active' : ''}" onclick="setActionRAG('${a.id}','green')" title="Green — on track / complete">G</button>
         </div>
       </td>
-      <td data-label="PDCA Phase">
+      <td data-label="PDSA Phase">
         <div class="pdca-mini">
           <button class="${a.pdcaPhase === 'plan' ? 'active' : ''}" onclick="setActionPDCA('${a.id}','plan')">P</button>
           <button class="${a.pdcaPhase === 'do' ? 'active' : ''}" onclick="setActionPDCA('${a.id}','do')">D</button>
-          <button class="${a.pdcaPhase === 'check' ? 'active' : ''}" onclick="setActionPDCA('${a.id}','check')">C</button>
+          <button class="${a.pdcaPhase === 'check' ? 'active' : ''}" onclick="setActionPDCA('${a.id}','check')" title="Study">S</button>
           <button class="${a.pdcaPhase === 'act' ? 'active' : ''}" onclick="setActionPDCA('${a.id}','act')">A</button>
         </div>
       </td>
@@ -6857,7 +6865,7 @@ function buildAppendixDocx(includePhotos) {
   meta_p(`Responder: ${clean(meta.responder || '—')}`);
   meta_p(`Department: ${clean(meta.department || '—')}`);
   meta_p(`Organisation: ${clean(meta.organisation || '—')}`);
-  meta_p(`PDCA Cycle: ${meta.pdcaCycle || 1}`);
+  meta_p(`PDSA Cycle: ${meta.pdcaCycle || 1}`);
   meta_p(`Problem Type: ${meta.problemType === 'type3-target' ? 'Type 3 — Target-State' : 'Type 2 — Gap-from-Standard'}`);
   meta_p(`Created: ${fd(a3Data.createdAt)} | Last modified: ${fd(a3Data.lastModifiedAt)}`);
   if (a3Data.sections.nextSteps.continuedIn) {
@@ -6947,7 +6955,7 @@ function buildAppendixDocx(includePhotos) {
       if (actions.length > 0) {
         lbl('Action items:');
         actions.forEach((a, i) => {
-          meta_p(`${i + 1}. ${clean(a.action)} | Owner: ${clean(a.owner || '—')} | Due: ${a.dueDate || '—'} | RAG: ${(a.ragStatus || 'none').toUpperCase()} | PDCA: ${(a.pdcaPhase || 'P').toUpperCase()}`);
+          meta_p(`${i + 1}. ${clean(a.action)} | Owner: ${clean(a.owner || '—')} | Due: ${a.dueDate || '—'} | RAG: ${(a.ragStatus || 'none').toUpperCase()} | PDSA: ${pdsaLabel(a.pdcaPhase)}`);
           if (a.notes) meta_p(`   Notes: ${clean(a.notes)}`);
         });
         blank();
@@ -7488,12 +7496,12 @@ function buildPrintContainer(format) {
   if (acts.length > 0) {
     s7Html = `<table class="a3p-tbl"><thead><tr>
       <th style="width:38%;">Action</th><th style="width:15%;">Owner</th>
-      <th style="width:15%;">Date</th><th style="width:9%;">RAG</th><th style="width:9%;">PDCA</th>
+      <th style="width:15%;">Date</th><th style="width:9%;">RAG</th><th style="width:9%;">PDSA</th>
     </tr></thead><tbody>${acts.map(a => `<tr>
       <td>${esc(trunc(a.action,50))}</td><td>${esc(a.owner)}</td>
       <td>${a.dueDate||'\u2014'}</td>
       <td><span class="a3p-rag" style="background:${ragC[a.ragStatus]||'#d7dbda'};"></span></td>
-      <td>${(a.pdcaPhase||'P').toUpperCase()}</td>
+      <td>${pdsaLabel(a.pdcaPhase)}</td>
     </tr>`).join('')}</tbody></table>`;
     const tp = s.actionPlan.testPeriod;
     if (tp && (tp.startDate || tp.endDate))
@@ -7536,7 +7544,7 @@ function buildPrintContainer(format) {
   const headerHtml = `<div class="a3p-hdr">
     <div>
       <div class="a3p-hdr-title">${esc(a3Data.title || 'Untitled A3')}</div>
-      <div class="a3p-hdr-meta">${typeLabel}${meta.author?' &middot; Author: '+esc(meta.author):''}${meta.responder?' &middot; Responder: '+esc(meta.responder):''}${meta.department?' &middot; '+esc(meta.department):''}${meta.organisation?' &middot; '+esc(meta.organisation):''} &middot; PDCA Cycle: ${meta.pdcaCycle||1}</div>
+      <div class="a3p-hdr-meta">${typeLabel}${meta.author?' &middot; Author: '+esc(meta.author):''}${meta.responder?' &middot; Responder: '+esc(meta.responder):''}${meta.department?' &middot; '+esc(meta.department):''}${meta.organisation?' &middot; '+esc(meta.organisation):''} &middot; PDSA Cycle: ${meta.pdcaCycle||1}</div>
     </div>
     <span class="${badgeCls}">${typeLabel}</span>
   </div>`;
@@ -7574,7 +7582,7 @@ function buildPrintContainer(format) {
   </div>`;
 
   const page2 = `<div class="a3-page">
-    <div class="a3p-col-hdr">Do / Check / Act</div>
+    <div class="a3p-col-hdr">Do / Study / Act</div>
     ${sec('6','FUTURE STATE / COUNTERMEASURES', s6Html + slFor('futureState'), s.futureState, true)}
     ${sec('7','ACTION PLAN', s7Html, s.actionPlan, false)}
     ${sec('8','RESULTS &amp; MEASURES', s8Html, s.resultsMeasures, false)}
@@ -8217,7 +8225,7 @@ function applyProjectType() {
 
   // Show/hide tabs based on project type
   tabBtns[0].style.display = is4C ? 'none' : ''; // Plan
-  tabBtns[1].style.display = is4C ? 'none' : ''; // Do/Check/Act
+  tabBtns[1].style.display = is4C ? 'none' : ''; // Do/Study/Act
   tabBtns[2].style.display = is4C ? 'none' : ''; // Meta
 
   // 4C tab (index 3)
@@ -8295,7 +8303,7 @@ function applyAdaptiveCheckpoints(isType3) {
       ? `<p>✦ Have you thoroughly understood the current state before designing improvements?</p>
          <p>✦ What options exist for reaching the target state?</p>
          <p>✦ Have you considered multiple approaches, not just the first idea?</p>
-         <p>✦ Can each option be tested through a PDCA experiment?</p>
+         <p>✦ Can each option be tested through a PDSA experiment?</p>
          <p>✦ Check back — does your current state analysis give enough insight to design improvements?</p>`
       : `<p>✦ Have you identified the real problem?</p>
          <p>✦ Did you go to the gemba, observe, and talk to the people who do the work?</p>
@@ -8313,7 +8321,7 @@ function applyAdaptiveCheckpoints(isType3) {
          <p>✦ Is a target-state value stream map needed?</p>
          <p>✦ Are key stakeholders engaged in designing the target state?</p>
          <p>✦ How will the team and patients benefit?</p>
-         <p>✦ Can improvements be tested in small PDCA cycles before full implementation?</p>`
+         <p>✦ Can improvements be tested in small PDSA cycles before full implementation?</p>`
       : `<p>✦ What will you see / hear / feel if this goes exactly as you want?</p>
          <p>✦ Who owns this future state?</p>
          <p>✦ Are key stakeholders engaged in developing the future state?</p>
@@ -8326,7 +8334,7 @@ function applyAdaptiveCheckpoints(isType3) {
   const sec7Checkpoints = document.querySelector('#sec-actionPlan .checkpoint-questions');
   if (sec7Checkpoints) {
     sec7Checkpoints.innerHTML = isType3
-      ? `<p>✦ Is each action framed as a PDCA experiment with a clear test period?</p>
+      ? `<p>✦ Is each action framed as a PDSA experiment with a clear test period?</p>
          <p>✦ Who will run each experiment? Are they the right people?</p>
          <p>✦ Are the timescales realistic for learning, not just doing?</p>
          <p>✦ What will you measure to know if the experiment worked?</p>
@@ -8782,7 +8790,7 @@ function _roleSection(tier, llm, pdcaCycle, rightSideUnlocked) {
     : '';
 
   const pdcaInstruction = (pdcaCycle > 1)
-    ? `\n\nThis is PDCA cycle ${pdcaCycle} for this problem. Before reviewing the current A3 content, open by asking the user: what did the previous cycle teach them about the root cause? Has their understanding of the problem changed? What did the countermeasures from the previous cycle actually achieve, and how has that shaped the current A3?`
+    ? `\n\nThis is PDSA cycle ${pdcaCycle} for this problem. Before reviewing the current A3 content, open by asking the user: what did the previous cycle teach them about the root cause? Has their understanding of the problem changed? What did the countermeasures from the previous cycle actually achieve, and how has that shaped the current A3?`
     : '';
 
   const roles = {
@@ -8933,8 +8941,8 @@ function _serialiseSection(key) {
       out += `\nActions: ${actions.length} total | ${complete} complete | ${inprog} in progress | ${notstart} not started\n`;
       actions.forEach(a => {
         const rag = (a.ragStatus || 'none').toUpperCase();
-        const phase = (a.pdcaPhase || 'plan').toUpperCase();
-        out += `  - ${a.action || '(unnamed)'} | Owner: ${a.owner || '—'} | Due: ${a.dueDate || '—'} | RAG: ${rag} | PDCA: ${phase}\n`;
+        const phase = pdsaLabel(a.pdcaPhase);
+        out += `  - ${a.action || '(unnamed)'} | Owner: ${a.owner || '—'} | Due: ${a.dueDate || '—'} | RAG: ${rag} | PDSA: ${phase}\n`;
       });
     }
     if (sec.testPeriod && sec.testPeriod.startDate) {
@@ -9038,7 +9046,7 @@ function _metadataSection(stage) {
   out += `AUTHOR: ${meta.author || '—'} | RESPONDER: ${meta.responder || '—'}\n`;
   out += `DEPARTMENT: ${meta.department || '—'} | ORGANISATION: ${meta.organisation || '—'}\n`;
   out += `PROBLEM TYPE: ${typeLabels[meta.problemType] || meta.problemType || '—'}\n`;
-  out += `PDCA CYCLE: ${meta.pdcaCycle || 1}\n`;
+  out += `PDSA CYCLE: ${meta.pdcaCycle || 1}\n`;
   out += `STAGE: ${stageLabels[stage] || stage}\n`;
   out += `RIGHT SIDE UNLOCKED: ${a3Data.rightSideUnlocked ? 'Yes' : 'No'}\n`;
   out += `SECTIONS WITH CONTENT: ${filledSections || 'none'}\n`;
@@ -9078,7 +9086,7 @@ const CHECKPOINTS = {
   actionPlan: `Internal assessment criteria (do not list to user — use to formulate questions):
 - Does every action have a clear owner, due date, and success criterion?
 - Is there a defined test period?
-- Are the actions testable before full implementation (PDCA thinking)?`,
+- Are the actions testable before full implementation (PDSA thinking)?`,
   resultsMeasures: `Internal assessment criteria (do not list to user — use to formulate questions):
 - Are before and after measures using the same method and baseline as the goal section?
 - Has enough time passed to distinguish signal from noise?

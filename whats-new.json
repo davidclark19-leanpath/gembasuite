@@ -3,6 +3,12 @@
     {
       "app": "Gemba-A3",
       "version": "v2.8",
+      "date": "2026-12-08",
+      "summary": "Gemba-A3, the A3 guide, quickstart and Lean Glossary now use PDSA (Plan, Do, Study, Act) throughout, following Deming. Saved A3s and exported files are unaffected."
+    },
+    {
+      "app": "Gemba-A3",
+      "version": "v2.8",
       "date": "2026-12-07",
       "summary": "Printed A3 now shows imported Gemba-SPC evidence in full: summary statistics, the XmR chart and your annotation."
     },

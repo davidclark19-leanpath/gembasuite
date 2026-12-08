@@ -183,7 +183,7 @@
 
     <section id="what">
       <h2>What is Gemba-A3</h2>
-      <p>Gemba-A3 is a Progressive Web App for structured A3 problem solving. It provides nine sections following the PDCA cycle, a stage gate between Plan and Do/Check/Act, Pareto chart generation, evidence import from Gemba-VSM/RCA/SPC, and AI coaching export. Runs offline after first load.</p>
+      <p>Gemba-A3 is a Progressive Web App for structured A3 problem solving. It provides nine sections following the PDSA cycle, a stage gate between Plan and Do/Study/Act, Pareto chart generation, evidence import from Gemba-VSM/RCA/SPC, and AI coaching export. Runs offline after first load.</p>
       <a href="https://gembasuite.org/a3" class="app-url" target="_blank" rel="noopener">gembasuite.org/a3</a>
     </section>
 
@@ -249,15 +249,15 @@
       <h2>App layout — tabs</h2>
       <ul class="tabs-list">
         <li><span class="tab-name">Plan tab</span><span class="tab-desc">Sections 1–5 (Problem Statement, Current State, Goal, Waste Identified, Root Cause Analysis). The left side of the A3. Complete with gemba evidence before passing the stage gate.</span></li>
-        <li><span class="tab-name">Do/Check/Act tab</span><span class="tab-desc">Sections 6–9 (Future State / Countermeasures, Action Plan, Results &amp; Measures, Next Steps). Locked until stage gate is passed. Memo pad available on locked sections for capturing early thoughts.</span></li>
-        <li><span class="tab-name">Meta tab</span><span class="tab-desc">Project metadata (title, author, responder, department, organisation, PDCA cycle number), nemawashi tracker, Print A3, JSON export, and AI Coach button.</span></li>
+        <li><span class="tab-name">Do/Study/Act tab</span><span class="tab-desc">Sections 6–9 (Future State / Countermeasures, Action Plan, Results &amp; Measures, Next Steps). Locked until stage gate is passed. Memo pad available on locked sections for capturing early thoughts.</span></li>
+        <li><span class="tab-name">Meta tab</span><span class="tab-desc">Project metadata (title, author, responder, department, organisation, PDSA cycle number), nemawashi tracker, Print A3, JSON export, and AI Coach button.</span></li>
         <li><span class="tab-name">4C tab</span><span class="tab-desc">Appears only for Type 1 (troubleshooting) problems. Four-section rapid response: Contain, Correct, Confirm, Communicate.</span></li>
       </ul>
     </section>
 
     <section id="nine-sections">
       <h2>The nine sections</h2>
-      <p>Sections 1–5 are on the Plan tab. Sections 6–9 are on the Do/Check/Act tab (locked until stage gate is passed).</p>
+      <p>Sections 1–5 are on the Plan tab. Sections 6–9 are on the Do/Study/Act tab (locked until stage gate is passed).</p>
       <ul class="sections-list">
         <li>
           <span class="section-num">1</span>
@@ -305,7 +305,7 @@
           <span class="section-num dca">7</span>
           <div class="section-content">
             <span class="section-title">Action Plan</span>
-            <span class="section-note">Structured action list: description, named owner, due date, status (not started / in progress / complete / blocked), and PDCA phase. Renders as a compact table on the printed A3.</span>
+            <span class="section-note">Structured action list: description, named owner, due date, status (not started / in progress / complete / blocked), and PDSA phase. Renders as a compact table on the printed A3.</span>
           </div>
         </li>
         <li>
@@ -329,7 +329,7 @@
     <section id="stage-gate">
       <h2>Stage gate</h2>
       <p>Sections 6–9 are locked when a new A3 is created. The memo pad on each locked section lets you capture timestamped thoughts at the gemba without unlocking full editing.</p>
-      <p>When ready, tap <strong>I'm ready to move to countermeasures</strong> on the Plan tab. A confirmation screen shows checkpoint questions for sections 1–5. You are prompted (not required) to confirm responder review. Confirm, and sections 6–9 unlock permanently. Memos from locked sections surface in a highlighted panel at the top of each Do/Check/Act section after unlocking.</p>
+      <p>When ready, tap <strong>I'm ready to move to countermeasures</strong> on the Plan tab. A confirmation screen shows checkpoint questions for sections 1–5. You are prompted (not required) to confirm responder review. Confirm, and sections 6–9 unlock permanently. Memos from locked sections surface in a highlighted panel at the top of each Do/Study/Act section after unlocking.</p>
       <p>The gate is a one-time check — it does not re-lock if you revise the left side after unlocking (which is normal).</p>
     </section>
 
@@ -360,7 +360,7 @@
 
     <section id="printing">
       <h2>Printing</h2>
-      <p>Click <strong>Print A3</strong> on the Meta tab. Opens a landscape-formatted print layout with the nine sections in the traditional A3 arrangement: left side (Plan, sections 1–5) on the left, right side (Do/Check/Act, sections 6–9) on the right. Set printer to <strong>landscape orientation</strong>. For A4 printers, use <strong>fit to page</strong>. The printed A3 includes concise narrative, photo thumbnails, Pareto charts, and the action plan table.</p>
+      <p>Click <strong>Print A3</strong> on the Meta tab. Opens a landscape-formatted print layout with the nine sections in the traditional A3 arrangement: left side (Plan, sections 1–5) on the left, right side (Do/Study/Act, sections 6–9) on the right. Set printer to <strong>landscape orientation</strong>. For A4 printers, use <strong>fit to page</strong>. The printed A3 includes concise narrative, photo thumbnails, Pareto charts, and the action plan table.</p>
     </section>
 
     <section id="exports">
