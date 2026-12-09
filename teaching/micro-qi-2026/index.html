@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Managing a process like a patient · Gemba Suite teaching resources</title>
+<meta name="claude:search" content="A resource page from a quality improvement teaching session for microbiology specialty trainees. Visitors read how the A3 and PDSA cycle map onto the clinical method, download synthetic practice data and nine one-page A3 question guides, and follow links to the Gemba Suite apps and further reading. Calm teal and white layout in the Gemba Suite style.">
+<meta name="description" content="Resources from the quality improvement session for microbiology specialty trainees: the PDSA method, the A3, synthetic practice data and links to the Gemba Suite apps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#f7faf9;--card:#ffffff;--surface-low:#f1f4f3;--grid-subtle:#e0e3e2;--grid:#bec8cc;
+  --ink:#181c1c;--ink-2:#3e484c;--ink-3:#6e797c;
+  --primary:#006172;--primary-container:#007c91;--primary-tint:#c4e5ef;--on-primary-tint:#004e5c;
+  --warm:#854a10;--warm-bg:#ffdcc3;
+  --plan:#275f6e;--do:#35798e;--study:#64a6b6;--act:#8ed0e6;
+  --r-sm:4px;--r-md:8px;--r-lg:12px;--r-pill:9999px;
+  --shadow-sm:0 1px 3px rgba(24,28,28,0.06);--shadow-md:0 2px 8px rgba(24,28,28,0.08);
+  --display:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --body:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink-2);font-family:var(--body);font-size:15px;line-height:1.65}
+a{color:var(--primary);text-underline-offset:2px}
+a:hover{color:var(--on-primary-tint)}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+header.top{background:var(--card);border-bottom:1px solid var(--grid-subtle)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:56px;gap:16px;flex-wrap:wrap}
+.wordmark{font-family:var(--display);font-weight:800;font-size:18px;color:var(--ink);text-decoration:none}
+.wordmark span{color:var(--primary)}
+.top nav a{font-family:var(--display);font-weight:600;font-size:13px;text-decoration:none;margin-left:16px}
+.hero{background:var(--card);border-bottom:1px solid var(--grid-subtle);padding:48px 0 40px}
+.eyebrow,.label{font-family:var(--display);font-weight:700;text-transform:uppercase;color:var(--primary)}
+.eyebrow{font-size:13px;letter-spacing:1px;margin:0 0 10px}
+.label{font-size:11px;letter-spacing:1px;margin:0 0 6px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-0.5px;color:var(--ink);margin:0 0 12px}
+h1 span{color:var(--primary)}
+h2{font-family:var(--display);font-weight:700;font-size:24px;line-height:1.3;color:var(--ink);margin:0 0 12px}
+h3{font-family:var(--display);font-weight:700;font-size:17px;line-height:1.3;color:var(--ink);margin:0 0 6px}
+.tagline{font-size:17px;max-width:640px;margin:0 0 18px}
+.pill{display:inline-block;font-family:var(--display);font-size:12px;font-weight:700;padding:4px 12px;border-radius:var(--r-pill);background:var(--surface-low);color:var(--ink-2);border:1px solid var(--grid)}
+section{padding:40px 0 8px}
+.callout{border-radius:var(--r-lg);padding:20px 24px;margin:32px 0 0}
+.callout.tint{background:var(--primary-tint);color:var(--on-primary-tint)}
+.callout.warm{background:var(--warm-bg);color:var(--ink-2)}
+.callout.warm h3{color:var(--warm)}
+.callout.tint h3{color:var(--on-primary-tint)}
+.callout p{margin:0}
+.card{background:var(--card);border:1px solid var(--grid-subtle);border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:24px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--grid-subtle);vertical-align:top}
+th{font-family:var(--display);font-size:12px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:var(--ink)}
+td:first-child{font-family:var(--display);font-weight:700;color:var(--ink)}
+.phase{display:inline-block;font-family:var(--display);font-weight:700;font-size:12px;padding:2px 10px;border-radius:var(--r-pill)}
+.p-plan{background:var(--plan);color:#fff}.p-do{background:var(--do);color:#fff}.p-study{background:var(--study);color:var(--ink)}.p-act{background:var(--act);color:var(--ink)}
+.table-scroll{overflow-x:auto}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.steps li{display:flex;gap:16px;align-items:flex-start}
+.num{flex:0 0 36px;height:36px;border-radius:var(--r-sm);background:var(--primary);color:#fff;font-family:var(--display);font-weight:800;display:flex;align-items:center;justify-content:center}
+.steps p{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.res{display:flex;flex-direction:column;gap:6px}
+.res p{margin:0;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:var(--r-sm);background:var(--primary-container);color:#fff;font-family:var(--display);font-weight:600;font-size:13px;text-decoration:none;transition:background 150ms}
+.btn:hover{background:var(--primary);color:#fff}
+.btn.secondary{background:var(--surface-low);color:var(--ink);border:1px solid var(--grid)}
+.btn.secondary:hover{background:#e6e9e8;color:var(--ink)}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+dl{margin:0;display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:10px 20px}
+dt{font-family:var(--display);font-weight:700;color:var(--ink)}
+dd{margin:0}
+.refs{margin:0;padding-left:20px}
+.refs li{margin-bottom:8px}
+.soon{font-size:13px;color:var(--ink-2);font-style:italic}
+footer{margin-top:56px;background:var(--card);border-top:1px solid var(--grid-subtle);padding:28px 0;text-align:center;font-size:13px;line-height:1.8;color:var(--ink-3)}
+footer p{margin:0}
+@media (max-width:600px){
+  dl{grid-template-columns:1fr;gap:2px}
+  dd{margin-bottom:10px}
+  .top nav a{margin-left:0;margin-right:16px}
+  .card{padding:18px}
+}
+.guide-list{margin:12px 0 0;padding-left:20px;columns:2;column-gap:24px;font-size:15px;line-height:1.7}
+@media (max-width:600px){.guide-list{columns:1}}
+</style>
+</head>
+<body>
+
+<header class="top">
+<div class="wrap">
+<a class="wordmark" href="/">Gemba <span>Suite</span></a>
+<nav aria-label="Page sections">
+<a href="#try-it">Try it yourself</a>
+<a href="#materials">Materials</a>
+<a href="#reading">Further reading</a>
+</nav>
+</div>
+</header>
+
+<main>
+<div class="hero">
+<div class="wrap">
+<p class="eyebrow">Teaching resources · NUH microbiology specialty trainees</p>
+<h1>Managing a process <span>like a patient</span></h1>
+<p class="tagline">Quality improvement uses the same method you already use with every patient. These resources help you practise it on your own problems.</p>
+<span class="pill">Version 1 · [SESSION DATE] · more material added after the session</span>
+
+<div class="callout warm" role="note">
+<h3>All the data here is synthetic</h3>
+<p>The phoning-out-results scenario, its numbers, causes and results were invented to teach the method. They contain no patient, staff or NUH data. In a real project your first job is to gather data, because only data can show which problems matter most and what their root causes are.</p>
+</div>
+</div>
+</div>
+
+<section>
+<div class="wrap">
+<p class="label">The method</p>
+<h2>You already have a head start</h2>
+<p>The PDSA cycle (Plan, Do, Study, Act) is the scientific method applied to everyday work. Clinical problem solving follows the same cycle, and an A3 puts the whole story on one page: understand the problem on the left side before you write a single countermeasure on the right.</p>
+<div class="card table-scroll" style="margin-top:16px;padding:8px 12px">
+<table>
+<thead><tr><th>Clinical method</th><th>A3 section</th><th>PDSA</th></tr></thead>
+<tbody>
+<tr><td>Presenting complaint</td><td>Problem statement: the gap, with no solution in it</td><td><span class="phase p-plan">Plan</span></td></tr>
+<tr><td>History</td><td>Background: why it matters and who is affected</td><td><span class="phase p-plan">Plan</span></td></tr>
+<tr><td>Examination</td><td>Current condition: go and see the process</td><td><span class="phase p-plan">Plan</span></td></tr>
+<tr><td>Investigations</td><td>Measures: process behaviour chart and Pareto</td><td><span class="phase p-plan">Plan</span></td></tr>
+<tr><td>Differential diagnosis</td><td>Root cause analysis: fishbone and 5 Whys</td><td><span class="phase p-plan">Plan</span></td></tr>
+<tr><td>Management plan</td><td>Target, countermeasure and prediction</td><td><span class="phase p-plan">Plan</span></td></tr>
+<tr><td>Trial of treatment</td><td>Small test of change</td><td><span class="phase p-do">Do</span></td></tr>
+<tr><td>Review</td><td>Results compared with the prediction</td><td><span class="phase p-study">Study</span></td></tr>
+<tr><td>Ongoing care</td><td>Adopt, adapt or abandon; standardise through change control</td><td><span class="phase p-act">Act</span></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="try-it">
+<div class="wrap">
+<p class="label">Practise</p>
+<h2>Try it yourself</h2>
+<p>Rerun the session's exercise in about twenty minutes, on a laptop or phone. The apps are free, need no account and keep your data on your own device.</p>
+<div class="card" style="margin-top:16px">
+<ol class="steps">
+<li><span class="num" aria-hidden="true">1</span><div><h3>Chart the baseline</h3><p>Open <a href="/spc/">Gemba-SPC</a> and load <a href="phase1-baseline.csv" download>phase1-baseline.csv</a>. Which day is a signal, and which days are just noise?</p></div></li>
+<li><span class="num" aria-hidden="true">2</span><div><h3>Find where the problem is worst</h3><p>Build Pareto charts in <a href="/a3/">Gemba-A3</a> from <a href="pareto-service-users.csv" download>pareto-service-users.csv</a> (where the time goes), then from <a href="pareto-reasons-acute.csv" download>pareto-reasons-acute.csv</a> and <a href="pareto-reasons-icu.csv" download>pareto-reasons-icu.csv</a> (why it is lost in each area). Are the causes the same?</p></div></li>
+<li><span class="num" aria-hidden="true">3</span><div><h3>Draw the differential</h3><p>In <a href="/rca/">Gemba-RCA</a>, build a fishbone for the top acute medicine reason, "waiting for someone who can act", and ask why until you reach a missing standard, not a person.</p></div></li>
+<li><span class="num" aria-hidden="true">4</span><div><h3>Test your prediction</h3><p>Load <a href="phases-combined.csv" download>phases-combined.csv</a> into Gemba-SPC. Did the change produce a signal, or could the drop be luck?</p></div></li>
+</ol>
+</div>
+<div class="callout tint" role="note">
+<p><strong>When you move on to your own problems:</strong> never enter patient-identifiable or staff-identifiable data into any of the apps.</p>
+</div>
+</div>
+</section>
+
+<section id="materials">
+<div class="wrap">
+<p class="label">Materials</p>
+<h2>From the session</h2>
+<div class="grid" style="margin-top:16px">
+<div class="card res">
+<h3>Session slides</h3>
+<p>The opening and closing slides, including the PDSA cycle and the clinical method.</p>
+<div class="btn-row"><a class="btn" href="slides.pdf">Download PDF</a></div>
+</div>
+<div class="card res">
+<h3>A3 question guides</h3>
+<p>One page for each step of the A3, with the questions to ask. Start with the overview.</p>
+<div class="btn-row"><a class="btn" href="guides/a3-guides-all.pdf">All ten pages (PDF)</a><a class="btn secondary" href="guides/a3-guide-0-overview.pdf">Overview</a></div>
+<ul class="guide-list"><li><a href="guides/a3-guide-1.pdf">1 · Problem statement</a></li><li><a href="guides/a3-guide-2.pdf">2 · Background</a></li><li><a href="guides/a3-guide-3.pdf">3 · Current condition</a></li><li><a href="guides/a3-guide-4.pdf">4 · Measures</a></li><li><a href="guides/a3-guide-5.pdf">5 · Root cause analysis</a></li><li><a href="guides/a3-guide-6.pdf">6 · Target and countermeasure</a></li><li><a href="guides/a3-guide-7.pdf">7 · Test of change</a></li><li><a href="guides/a3-guide-8.pdf">8 · Results</a></li><li><a href="guides/a3-guide-9.pdf">9 · Standardise and next steps</a></li></ul>
+</div>
+<div class="card res">
+<h3>The apps</h3>
+<p>The Gemba Suite tools used in the session.</p>
+<div class="btn-row"><a class="btn secondary" href="/a3/">Gemba-A3</a><a class="btn secondary" href="/spc/">Gemba-SPC</a><a class="btn secondary" href="/rca/">Gemba-RCA</a><a class="btn secondary" href="/vsm/">Gemba-VSM</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<p class="label">Vocabulary</p>
+<h2>Key ideas from the session</h2>
+<div class="card" style="margin-top:16px">
+<dl>
+<dt>Premature closure</dt><dd>Settling on an answer before considering alternatives. In improvement, jumping to a solution.</dd>
+<dt>Common cause variation</dt><dd>The everyday noise every stable process produces.</dd>
+<dt>Special cause variation</dt><dd>A signal outside the process's natural limits, worth investigating.</dd>
+<dt>Tampering</dt><dd>Reacting to noise as if it were a signal, which usually makes things worse.</dd>
+<dt>Pareto chart</dt><dd>Causes or areas ranked by size, showing the vital few to tackle first.</dd>
+<dt>Hickam's dictum</dt><dd>Several causes can act at once. Avoid forcing one explanation.</dd>
+<dt>Countermeasure</dt><dd>A change that addresses a cause: a hypothesis to be tested, not a guaranteed fix.</dd>
+<dt>Balancing measure</dt><dd>A check that a change has not caused harm somewhere else.</dd>
+<dt>Standard work</dt><dd>The agreed, written current best way to do a task, simple enough for new and rotating staff to follow.</dd>
+<dt>Just culture</dt><dd>Most errors come from the system. Individuals are accountable for reckless acts, not for being set up to fail.</dd>
+</dl>
+</div>
+</div>
+</section>
+
+<section id="reading">
+<div class="wrap">
+<p class="label">Go further</p>
+<h2>Further reading</h2>
+<ul class="refs">
+<li>NHS Improvement. <a href="https://www.england.nhs.uk/improvement-hub/wp-content/uploads/sites/44/2017/11/Bringing-Lean-to-Life.pdf">Bringing Lean to Life: making processes flow in healthcare</a> (2010). A short, well-written NHS introduction to the same approach to improvement, and a next step beyond today: value stream mapping, waste, flow and standard work. It calls the cycle PDCA (Plan, Do, Check, Adjust). It is the same cycle; Deming preferred Study to Check because the point is learning, not inspection.</li>
+<li>Graber ML, Franklin N, Gordon R. <a href="https://pubmed.ncbi.nlm.nih.gov/16009864/">Diagnostic error in internal medicine</a>. <em>Arch Intern Med</em> 2005;165(13):1493–9. The study behind premature closure.</li>
+<li>The Royal College of Pathologists. <a href="https://www.rcpath.org/resourceLibrary/g158-bpr-the-communication-of-critical-and-unexpected-pathology-results.html">The communication of critical and unexpected pathology results</a> (G158, May 2026). The national basis for local criteria on which results must be phoned.</li>
+<li>NHS England. <a href="https://www.england.nhs.uk/wp-content/uploads/2019/12/making-data-count-strengthening-your-decisions.pdf">Making data count: strengthening your decisions</a>. A practical NHS guide to process behaviour (SPC) charts.</li>
+<li>NHS England. <a href="https://www.england.nhs.uk/patient-safety/patient-safety-culture/being-fair-tool/">Being fair tool</a>, which replaces the 2018 just culture guide, and <a href="https://www.england.nhs.uk/patient-safety/patient-safety-culture/improving-patient-safety-culture-a-practical-guide/">Improving patient safety culture: a practical guide</a>.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<div class="callout tint">
+<h3>Your next case</h3>
+<p>What would you put on an A3 next month? <a href="[FEEDBACK-FORM-URL]">Tell us, and tell us how the session went →</a></p>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap">
+<p>Gemba Suite · gembasuite.org · Licensed CC BY-NC-SA 4.0</p>
+<p>Free for healthcare improvement · No patient data · No clinical integration · 100% browser-based</p>
+</div>
+</footer>
+
+</body>
+</html>
