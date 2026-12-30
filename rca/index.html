@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Gemba-RCA v1.4
+  Gemba-RCA v1.5
   Root Cause Analysis Tool for NHS Healthcare Lean Improvement Teams
   Part of the Gemba Suite — gembasuite.org
   
@@ -20,7 +20,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="description" content="Gemba-RCA: Structured root cause analysis for NHS lean improvement teams. Fishbone diagram, 5 Whys chains, Pareto chart.">
 <meta name="theme-color" content="#1a3a5c">
-<title>Gemba-RCA v1.4</title>
+<title>Gemba-RCA v1.5</title>
 <style>
 /* ============================================================
    CSS CUSTOM PROPERTIES — Colour Palette & Spacing
@@ -1625,8 +1625,8 @@ footer a { color: var(--color-grey-500); }
 
             <div class="export-card">
               <div class="export-card-title">Import from Gemba-A3</div>
-              <div class="export-card-desc">Pre-populate the problem statement from a Gemba-A3 JSON export.</div>
-              <button class="btn-secondary w-full" style="font-size:0.875rem;" onclick="importFromA3()">Import A3 JSON</button>
+              <div class="export-card-desc">Pre-populate the problem statement from a Gemba-A3 export or a Gemba-SPC signal export.</div>
+              <button class="btn-secondary w-full" style="font-size:0.875rem;" onclick="importFromA3()">Import A3 or SPC JSON</button>
             </div>
 
             <div class="export-card">
@@ -1653,7 +1653,7 @@ footer a { color: var(--color-grey-500); }
      FOOTER
      ============================================================ -->
 <footer>
-  <strong>Gemba-RCA v1.4</strong> — David Clark — <a href="https://gembasuite.org" target="_blank" rel="noopener">gembasuite.org</a><br>
+  <strong>Gemba-RCA v1.5</strong> — David Clark — <a href="https://gembasuite.org" target="_blank" rel="noopener">gembasuite.org</a><br>
   <a href="https://gembasuite.org/licence" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · Free for healthcare improvement · No patient data is collected
 </footer>
 
@@ -1669,7 +1669,7 @@ footer a { color: var(--color-grey-500); }
       <button class="modal-close" onclick="closeModal('modal-about')">✕</button>
     </div>
     <div class="modal-body">
-      <p><strong>Gemba-RCA v1.4</strong> is a structured root cause analysis tool for NHS healthcare teams implementing lean methodology.</p>
+      <p><strong>Gemba-RCA v1.5</strong> is a structured root cause analysis tool for NHS healthcare teams implementing lean methodology.</p>
       <p>Part of the <strong>Gemba Suite</strong> — free, single-file web apps for lean improvement at the gemba.</p>
       <div style="background: var(--color-grey-100); border-radius: var(--radius-md); padding: var(--space-md);">
         <div style="font-weight: 700; margin-bottom: var(--space-xs);">Licence</div>
@@ -1725,8 +1725,8 @@ footer a { color: var(--color-grey-500); }
             <div class="tier-card-desc">Type the problem statement here</div>
           </div>
           <div class="tier-card" id="route-a3import" onclick="selectEntryRoute('a3import')">
-            <div class="tier-card-name">📥 Import from A3</div>
-            <div class="tier-card-desc">Load from a Gemba-A3 JSON file</div>
+            <div class="tier-card-name">📥 Import from A3 or SPC</div>
+            <div class="tier-card-desc">Load from a Gemba-A3 file or an SPC signal export</div>
           </div>
         </div>
       </div>
@@ -1737,8 +1737,8 @@ footer a { color: var(--color-grey-500); }
       </div>
 
       <div id="a3import-wrap" class="hidden">
-        <button class="btn-secondary w-full" onclick="pickA3FileForNew()">📂 Select Gemba-A3 JSON file</button>
-        <p class="text-xs text-muted mt-sm" id="a3import-status">No file selected. The problem statement will be pre-populated from the A3 section 1.</p>
+        <button class="btn-secondary w-full" onclick="pickA3FileForNew()">📂 Select A3 or SPC JSON file</button>
+        <p class="text-xs text-muted mt-sm" id="a3import-status">No file selected. The problem statement will be filled in from A3 section 1 or the SPC signal.</p>
       </div>
     </div>
     <div class="modal-footer">
@@ -2065,6 +2065,36 @@ function createEmptyProject(name, context) {
 const STORAGE_PREFIX = 'gemba-rca-project-';
 const STORAGE_LIST_KEY = 'gemba-rca-projects';
 
+let gembaDirty = false;
+function gembaWrite(key, value) {
+  try {
+    localStorage.setItem(key, value);
+    gembaDirty = false;
+    const b = document.getElementById('gemba-save-failed');
+    if (b && b.dataset.key === key) b.remove();
+    return true;
+  } catch (e) {
+    let b = document.getElementById('gemba-save-failed');
+    if (!b) {
+      b = document.createElement('div');
+      b.id = 'gemba-save-failed';
+      b.setAttribute('role', 'alert');
+      b.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;padding:14px;background:#ba1a1a;color:#fff;font-weight:600';
+      b.append('Not saved: this browser\u2019s storage is full or blocked. Export now, before you close this page. ');
+      const x = document.createElement('button');
+      x.textContent = 'Export now';
+      x.style.cssText = 'min-height:44px;padding:0 16px';
+      x.onclick = () => exportJSON();
+      b.append(x);
+      document.body.append(b);
+    }
+    b.dataset.key = key;
+    return false;
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && gembaDirty) { if (activeProject) persistProject(activeProject); }
+});
 function getProjectList() {
   try {
     const raw = localStorage.getItem(STORAGE_LIST_KEY);
@@ -2085,7 +2115,7 @@ function loadProject(id) {
 
 function persistProject(project) {
   project.updatedAt = new Date().toISOString();
-  localStorage.setItem(STORAGE_PREFIX + project.id, JSON.stringify(project));
+  if (!gembaWrite(STORAGE_PREFIX + project.id, JSON.stringify(project))) return false;
 
   // Update project list entry
   const list = getProjectList();
@@ -2093,6 +2123,7 @@ function persistProject(project) {
   const meta = { id: project.id, name: project.name, updatedAt: project.updatedAt, createdAt: project.createdAt };
   if (idx >= 0) list[idx] = meta; else list.unshift(meta);
   saveProjectList(list);
+  return true;
 }
 
 function deleteProject(id) {
@@ -2108,11 +2139,11 @@ function deleteProject(id) {
 let saveTimer = null;
 
 function scheduleAutoSave() {
+  gembaDirty = true;
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
     if (activeProject) {
-      persistProject(activeProject);
-      showSaveIndicator();
+      if (persistProject(activeProject)) showSaveIndicator();
     }
   }, 1500);
 }
@@ -2212,7 +2243,7 @@ function showNewProjectModal() {
   document.getElementById('new-org').value = '';
   document.getElementById('new-date').value = new Date().toISOString().split('T')[0];
   document.getElementById('new-problem').value = '';
-  document.getElementById('a3import-status').textContent = 'No file selected. The problem statement will be pre-populated from the A3 section 1.';
+  document.getElementById('a3import-status').textContent = 'No file selected. The problem statement will be filled in from A3 section 1 or the SPC signal.';
   document.getElementById('route-standalone').classList.add('selected');
   document.getElementById('route-a3import').classList.remove('selected');
   document.getElementById('standalone-problem-wrap').classList.remove('hidden');
@@ -2232,6 +2263,23 @@ function pickA3FileForNew() {
   document.getElementById('file-import-a3').click();
 }
 
+function readProblemSource(data) {
+  const p = data.payload || {};
+  if (data.gembaApp === 'a3') {
+    const s = p.sections && p.sections.problemStatement;
+    const text = p.projectType === '4c' ? p.fourC?.concern?.text : s?.content;
+    return { id: p.a3Id || null, source: 'a3-import', problemStatement: (text || '').trim() };
+  }
+  if (data.gembaApp === 'spc' && p.signal) {
+    const m = p.metadata || {}, l = p.limits || {}, n = v => Number(v).toFixed(2);
+    const unit = m.unit ? ' ' + m.unit : '';
+    return { id: null, source: 'spc-import', problemStatement:
+      `${m.metricDescription || 'Measure'}: ${p.signal.value}${unit} at ${p.signal.label} was flagged as a signal. ` +
+      `Mean ${n(l.xBar)}, natural process limits ${n(l.lclX)} to ${n(l.uclX)}${unit}.` };
+  }
+  return null;
+}
+
 function handleImportA3ForNew(event) {
   const file = event.target.files[0];
   if (!file) return;
@@ -2239,17 +2287,16 @@ function handleImportA3ForNew(event) {
   reader.onload = e => {
     try {
       const data = JSON.parse(e.target.result);
-      if (!data.gembaApp || data.gembaApp !== 'a3') {
+      const src = readProblemSource(data);
+      if (!src) {
         document.getElementById('a3import-status').textContent = '⚠️ This does not appear to be a Gemba-A3 file. Please check the file and try again.';
         return;
       }
-      const problemStatement = data.payload?.sections?.find(s => s.sectionNumber === 1)?.content?.text
-        || data.payload?.problemStatement
-        || '';
-      pendingA3FileForNew = { id: data.id || null, problemStatement, raw: data };
+      const problemStatement = src.problemStatement;
+      pendingA3FileForNew = { id: src.id, source: src.source, problemStatement };
       document.getElementById('a3import-status').textContent = `✓ Loaded: "${truncate(problemStatement || '(no problem statement found)', 80)}"`;
     } catch {
-      document.getElementById('a3import-status').textContent = '⚠️ Could not parse this file. Make sure it is a valid Gemba-A3 JSON export.';
+      document.getElementById('a3import-status').textContent = '⚠️ Could not parse this file. Make sure it is a Gemba-A3 export or an SPC signal export.';
     }
   };
   reader.readAsText(file);
@@ -2273,11 +2320,11 @@ function createNewProject() {
     problemStatement = document.getElementById('new-problem').value.trim();
   } else {
     if (!pendingA3FileForNew) {
-      document.getElementById('a3import-status').textContent = '⚠️ Please select a Gemba-A3 JSON file first.';
+      document.getElementById('a3import-status').textContent = '⚠️ Please select an A3 or SPC file first.';
       return;
     }
     problemStatement = pendingA3FileForNew.problemStatement || '';
-    problemSource = 'a3-import';
+    problemSource = pendingA3FileForNew.source;
     linkedA3Id = pendingA3FileForNew.id;
   }
 
@@ -2393,7 +2440,7 @@ function renderProblemBanner() {
   const text = activeProject.problemStatement || '(No problem statement — tap to add)';
   document.getElementById('problem-banner-text').textContent = text;
   document.getElementById('problem-source-badge').textContent =
-    activeProject.problemSource === 'a3-import' ? 'Imported from A3' : 'Standalone';
+    activeProject.problemSource === 'a3-import' ? 'Imported from A3' : activeProject.problemSource === 'spc-import' ? 'Imported from SPC' : 'Standalone';
 }
 
 function editProblemStatement() {
@@ -3044,7 +3091,7 @@ function buildPrintHTML(project, hasGaps, total, withEvidence) {
   return `
     <div class="print-header">
       <div class="print-title">${escHtml(project.name || 'Untitled RCA')}</div>
-      <div class="print-meta">Gemba-RCA v1.4 · Printed ${dateStr} · gembasuite.org</div>
+      <div class="print-meta">Gemba-RCA v1.5 · Printed ${dateStr} · gembasuite.org</div>
     </div>
 
     ${project.problemStatement
@@ -3370,7 +3417,7 @@ function buildExportEnvelope(includeA3Attachments = false) {
 
   const envelope = {
     gembaApp: 'rca',
-    appVersion: '1.4',
+    appVersion: '1.5',
     exportedAt: new Date().toISOString(),
     developer: 'David Clark',
     id: activeProject.id,
@@ -3479,20 +3526,19 @@ function handleImportA3Existing(event) {
   reader.onload = e => {
     try {
       const data = JSON.parse(e.target.result);
-      if (!data.gembaApp || data.gembaApp !== 'a3') {
+      const src = readProblemSource(data);
+      if (!src) {
         showToast('This does not appear to be a Gemba-A3 file.');
         return;
       }
-      const problemStatement = data.payload?.sections?.find(s => s.sectionNumber === 1)?.content?.text
-        || data.payload?.problemStatement
-        || '';
+      const problemStatement = src.problemStatement;
       if (!problemStatement) {
         showToast('Could not find a problem statement in this A3 file.');
         return;
       }
       activeProject.problemStatement = problemStatement;
-      activeProject.problemSource = 'a3-import';
-      activeProject.linkedA3Id = data.id || null;
+      activeProject.problemSource = src.source;
+      activeProject.linkedA3Id = src.id;
       scheduleAutoSave();
       renderProblemBanner();
       renderFishboneSVG();
@@ -3765,5 +3811,9 @@ if (document.readyState === 'loading') {
 <!-- PRINT VIEW (v1.4) — hidden on screen, populated by printRCA() -->
 <div id="print-view" style="display:none;" aria-hidden="true"></div>
 
+
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+</script>
 </body>
 </html>

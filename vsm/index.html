@@ -38,7 +38,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Gemba VSM v6.3 — Value Stream Mapping Tool</title>
+<title>Gemba VSM v6.4 — Value Stream Mapping Tool</title>
 
 <!-- App Meta Tags -->
 <meta name="theme-color" content="#1a1a2e">
@@ -921,7 +921,7 @@ textarea { resize: vertical; min-height: 60px; }
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-9 4 18 3-9h4"/></svg>
     Gemba VSM
     <span class="jp">価値の流れ</span>
-    <span style="font-size:10px;opacity:0.4;font-weight:400;margin-left:8px">v6.3</span>
+    <span style="font-size:10px;opacity:0.4;font-weight:400;margin-left:8px">v6.4</span>
     <span style="font-size:10px;opacity:0.35;font-weight:400;margin-left:8px">— David Clark</span>
     <span class="about-link" onclick="showAboutModal()">About & Licence</span>
   </h1>
@@ -1488,7 +1488,7 @@ textarea { resize: vertical; min-height: 60px; }
 <!-- ═══════════ ABOUT & LICENCE MODAL ═══════════ -->
 <div class="modal-overlay" id="aboutModal">
   <div class="modal licence-modal">
-    <h2>Gemba VSM v6.3</h2>
+    <h2>Gemba VSM v6.4</h2>
     <span class="licence-badge">CC BY-NC-SA 4.0</span>
 
     <p>Free lean improvement tools for healthcare teams.</p>
@@ -4225,6 +4225,36 @@ function printCompare() { window.print(); }
 // ═══════════════════════════════════════
 let currentProjectId = null;
 
+let gembaDirty = false;
+function gembaWrite(key, value) {
+  try {
+    localStorage.setItem(key, value);
+    gembaDirty = false;
+    const b = document.getElementById('gemba-save-failed');
+    if (b && b.dataset.key === key) b.remove();
+    return true;
+  } catch (e) {
+    let b = document.getElementById('gemba-save-failed');
+    if (!b) {
+      b = document.createElement('div');
+      b.id = 'gemba-save-failed';
+      b.setAttribute('role', 'alert');
+      b.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;padding:14px;background:#ba1a1a;color:#fff;font-weight:600';
+      b.append('Not saved: this browser\u2019s storage is full or blocked. Export now, before you close this page. ');
+      const x = document.createElement('button');
+      x.textContent = 'Export now';
+      x.style.cssText = 'min-height:44px;padding:0 16px';
+      x.onclick = () => exportJSON();
+      b.append(x);
+      document.body.append(b);
+    }
+    b.dataset.key = key;
+    return false;
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && gembaDirty) { saveCurrentProject(); }
+});
 function getProjectList() {
   try {
     return JSON.parse(localStorage.getItem('gemba_vsm_projects') || '[]');
@@ -4243,7 +4273,7 @@ function getProjectData(id) {
 }
 
 function saveProjectData(id, data) {
-  try { localStorage.setItem('gemba_vsm_p_' + id, JSON.stringify(data)); } catch(e) {}
+  return gembaWrite('gemba_vsm_p_' + id, JSON.stringify(data));
 }
 
 function deleteProjectData(id) {
@@ -4285,6 +4315,7 @@ function saveCurrentProject() {
 // Auto-save wrapper — debounced to prevent lag on mobile with large projects
 let _saveTimer;
 function saveToLocal() {
+  gembaDirty = true;
   clearTimeout(_saveTimer);
   _saveTimer = setTimeout(saveCurrentProject, 1500);
 }
@@ -5573,7 +5604,7 @@ loadFromLocal();
 // Shows a dismissible banner on mobile
 // guiding users to install via browser
 // menu rather than via service worker
-// (no sw.js or manifest.json required)
+// (offline support is separate: see /sw.js)
 // ═══════════════════════════════════════
 (function() {
   // Only show on mobile, only once per session
@@ -5595,6 +5626,10 @@ loadFromLocal();
     document.body.appendChild(banner);
   }, 2000);
 })();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
 </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-<!-- Gemba-SPC v1.1 — Process Behaviour Charts
+<!-- Gemba-SPC v1.3 — Process Behaviour Charts
      Part of the Gemba Suite — gembasuite.org
      © David Clark — CC BY-NC-SA 4.0
      No patient-identifiable data. Process improvement tool only.
@@ -9,7 +9,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#181c1c">
-  <title>Gemba-SPC v1.2 — Process Behaviour Charts</title>
+  <title>Gemba-SPC v1.3 — Process Behaviour Charts</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -683,7 +683,7 @@ table.data-table td.note-cell{max-width:180px;overflow:hidden;text-overflow:elli
 <div class="modal-overlay" id="aboutModal">
   <div class="modal">
     <div class="modal-title">Gemba-SPC</div>
-    <div class="about-version-badge">v1.2</div>
+    <div class="about-version-badge">v1.3</div>
     <div class="about-section"><div class="about-section-title">About</div><p>Process Behaviour Charts (XmR) built for NHS healthcare improvement teams. Follows Donald Wheeler's methodology for understanding process variation &mdash; distinguishing common cause from special cause.</p></div>
     <div class="about-section"><div class="about-section-title">What's new in v1.2</div><p>Capability verdict is now spread-driven (classified by process variation vs specification, not the mean's position). Processes previously shown as 'marginal' with wide variation may now correctly show 'not capable'. Capability on an unstable process is flagged as provisional.</p></div>
     <div class="about-section"><div class="about-section-title">Part of the Gemba Suite</div><p>Free tools for lean methodology at the gemba. <a href="https://gembasuite.org" target="_blank" rel="noopener">gembasuite.org</a></p></div>
@@ -710,7 +710,7 @@ const SIGMA1_M    = 0.887;  // (1/3) × 2.66 — 1σ in mR units
 const SIGMA15_M   = 1.33;   // (1.5/3) × 2.66 — 1.5σ *** NOT 2σ ***
 const SIGMA2_M    = 1.773;  // (2/3) × 2.66 — 2σ in mR units
 
-const APP_VERSION  = '1.2';
+const APP_VERSION  = '1.3';
 const LS_KEY_LIST  = 'gemba_spc_projects';
 const LS_KEY_PFX   = 'gemba_spc_p_';
 
@@ -749,10 +749,40 @@ function dlFile(content,filename,mime) {
 // ═══════════════════════════════════════
 // localStorage PROJECT MANAGEMENT
 // ═══════════════════════════════════════
+let gembaDirty = false;
+function gembaWrite(key, value) {
+  try {
+    localStorage.setItem(key, value);
+    gembaDirty = false;
+    const b = document.getElementById('gemba-save-failed');
+    if (b && b.dataset.key === key) b.remove();
+    return true;
+  } catch (e) {
+    let b = document.getElementById('gemba-save-failed');
+    if (!b) {
+      b = document.createElement('div');
+      b.id = 'gemba-save-failed';
+      b.setAttribute('role', 'alert');
+      b.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;padding:14px;background:#ba1a1a;color:#fff;font-weight:600';
+      b.append('Not saved: this browser\u2019s storage is full or blocked. Export now, before you close this page. ');
+      const x = document.createElement('button');
+      x.textContent = 'Export now';
+      x.style.cssText = 'min-height:44px;padding:0 16px';
+      x.onclick = () => exportJSON();
+      b.append(x);
+      document.body.append(b);
+    }
+    b.dataset.key = key;
+    return false;
+  }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && gembaDirty) { saveCurrentProject(); }
+});
 function getProjectList() { try{return JSON.parse(localStorage.getItem(LS_KEY_LIST)||'[]')}catch(e){return[]} }
 function saveProjectList(l) { try{localStorage.setItem(LS_KEY_LIST,JSON.stringify(l))}catch(e){} }
 function getProjectData(id) { try{const r=localStorage.getItem(LS_KEY_PFX+id);return r?JSON.parse(r):null}catch(e){return null} }
-function saveProjectData(id,d) { try{localStorage.setItem(LS_KEY_PFX+id,JSON.stringify(d))}catch(e){} }
+function saveProjectData(id,d) { return gembaWrite(LS_KEY_PFX+id,JSON.stringify(d)); }
 function deleteProjectData(id) { try{localStorage.removeItem(LS_KEY_PFX+id)}catch(e){} }
 
 function createNewProject(name) {
@@ -2446,6 +2476,10 @@ function init() {
 }
 
 init();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
 </script>
 </body>
 </html>
