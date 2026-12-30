@@ -1,5 +1,5 @@
 // Gemba Suite service worker. Bump RELEASE on every deployment.
-const RELEASE = '2026-12-30-1';
+const RELEASE = '2026-12-30-2';
 const CACHE = 'gemba-' + RELEASE;
 const PAGES = ['/', '/vsm/', '/a3/', '/rca/', '/spc/', '/standardwork/'];
 
